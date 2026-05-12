@@ -1,0 +1,49 @@
+
+
+#ifndef MEMORY_H
+#define MEMORY_H
+#include <cstdint>
+#pragma once
+#include <string>
+
+
+using namespace std;
+class memory {
+    friend class cpu;
+protected:
+    string content;
+    union {
+        int32_t full;
+        struct {
+            int16_t upper;
+            int8_t low;
+            int8_t high;
+        };
+    };
+
+public:
+    memory();
+    memory(int32_t newFull);
+    memory(int8_t& newLow, int8_t& newHigh);
+
+    //Setters
+
+    void setFull(int32_t& newFull);
+    void setLow(int8_t& newLow);
+    void setUpper(int16_t& newUpper);
+    void setHigh(int8_t& newHigh);
+
+    //Getters
+
+    int32_t getFull()const;
+    int16_t getUpper()const;
+    int8_t getLow()const;
+    int8_t getHigh()const;
+
+    //Utilities
+    void operator=(const memory& other);
+};
+
+
+
+#endif //MEMORY_H
