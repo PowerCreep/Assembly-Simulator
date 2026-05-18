@@ -1,10 +1,10 @@
-#include "cpu.h"
+#include <cpu.h>
 #include <map>
 #include <string>
 #include <unordered_map>
-#include"regex"
-#include "memory.h"
-#include "iostream"
+#include<regex>
+#include <memory.h>
+#include <iostream>
 
 using namespace std;
 
