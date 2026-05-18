@@ -39,12 +39,12 @@ Compiler compiler = Compiler();
 string kod = "";
 
 int main() {
-	
+
 	glfwInit();
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-	
+
 	GLFWwindow* window = glfwCreateWindow(1000, 600, "Assembly Simulator", NULL, NULL);
 
 	if (window == NULL)
@@ -53,7 +53,7 @@ int main() {
 		glfwTerminate();
 		return 0;
 	}
-	
+
 	glfwMakeContextCurrent(window);
 
 
@@ -65,9 +65,9 @@ int main() {
 	StyleColorsDark();
 	ImGui_ImplGlfw_InitForOpenGL(window, true);
 	ImGui_ImplOpenGL3_Init("#version 330");
-	
-	
-	
+
+
+
 
 	compiler.addLog("Udvozollek!");
 	compiler.addLog("Ez az AssemblySzimulator, amit arra terveztek, hogy egyszeruen");
@@ -77,14 +77,14 @@ int main() {
 
 		double x = GetIO().DisplaySize.x;
 		double y = GetIO().DisplaySize.y;
-		
+
 		//imgui + opengl init
 		glfwPollEvents();
 
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		NewFrame();
-		
+
 
 		ImGuiWindowFlags flags =
 			ImGuiWindowFlags_NoTitleBar |
@@ -104,14 +104,14 @@ int main() {
 		/*
 		SetNextWindowSize(ImVec2(x, y * 0.005));
 		SetNextWindowPos(ImVec2(0, 0));
-		
+
 		Begin("menu", nullptr, ImGuiWindowFlags_MenuBar + ImGuiWindowFlags_NoMove + ImGuiWindowFlags_NoTitleBar + ImGuiWindowFlags_NoResize );
 
 		if (BeginMenuBar())
 		{
 			if (BeginMenu("File"))
 			{
-				if (MenuItem("Open")) { 
+				if (MenuItem("Open")) {
 					char filename[MAX_PATH] = { 0 };
 
 					OPENFILENAMEA ofn = { 0 };
@@ -125,7 +125,7 @@ int main() {
 					if (GetOpenFileNameA(&ofn))
 						compiler.addLog("File successfully loaded!");
 				}
-				if (MenuItem("Save")) { 
+				if (MenuItem("Save")) {
 					compiler.addLog("File saved!");
 				}
 
@@ -135,31 +135,33 @@ int main() {
 		}
 
 		End();*/
-		
+
 		// regiszterek blokkjait tároló sáv
-		SetNextWindowPos(ImVec2(0, 0));                           
-		SetNextWindowSize(ImVec2(x*0.25, y));
+		SetNextWindowPos(ImVec2(0, 0));
+		SetNextWindowSize(ImVec2(x * 0.25, y));
 
 		Begin("stats", nullptr, flags);
 
-			Text("Regiszterek: ");
-			Separator();
+		Text("Regiszterek: ");
+		Separator();
 
 
 		//scroll bar
 		BeginChild("##",
-			ImVec2(0, 0),        
+			ImVec2(0, 0),
 			false,
 			ImGuiWindowFlags_AlwaysVerticalScrollbar);
 
 
 		// regiszterek tartalma
-		for (auto [name,val] : sys.registers)
+		for (auto& pair : sys.registers)
 		{
+			const std::string& name = pair.first;
+			memory& val = pair.second;
 			BeginChild(
 				name.c_str(),
-				ImVec2(0, 50),         
-				true,                  
+				ImVec2(0, 50),
+				true,
 				ImGuiWindowFlags_NoScrollbar
 			);
 
@@ -167,7 +169,7 @@ int main() {
 			Separator();
 
 			Text("Ertek: %d", val.getFull());
-			
+
 			EndChild();
 			Spacing();
 		}
@@ -175,10 +177,10 @@ int main() {
 		Text("Verem: ");
 		Separator();
 
-		
-		for (int i = sys.getStack().size()-1; 0 < i; i--)
+
+		for (int i = sys.getStack().size() - 1; 0 < i; i--)
 		{
-			
+
 			string name = to_string(i) + ". hely";
 			BeginChild(
 				name.c_str(),
@@ -189,44 +191,44 @@ int main() {
 
 			Text(name.c_str());
 			Separator();
-			
+
 			Text("Ertek: %d", sys.getStack()[i]);
 
 			EndChild();
 		}
 		EndChild();
 		End();
-		
 
-		SetNextWindowPos(ImVec2(x*0.25, 0));
-		SetNextWindowSize(ImVec2(x*0.75,y*0.7));
-		Begin("Editor", nullptr,flags + ImGuiWindowFlags_NoScrollbar + ImGuiWindowFlags_NoScrollWithMouse);
-		
-		InputTextMultiline("##", &kod, ImVec2(x*0.72,y*0.575)); 
-		if (Button("Ures lap")) { 
+
+		SetNextWindowPos(ImVec2(x * 0.25, 0));
+		SetNextWindowSize(ImVec2(x * 0.75, y * 0.7));
+		Begin("Editor", nullptr, flags + ImGuiWindowFlags_NoScrollbar + ImGuiWindowFlags_NoScrollWithMouse);
+
+		InputTextMultiline("##", &kod, ImVec2(x * 0.72, y * 0.575));
+		if (Button("Ures lap")) {
 			compiler.clearLog();
 			compiler.addLog("Uj ures lap!");
 			kod = "";
 		}
 		if (Button("Kod forditas"))
 		{
-			compiler.compile(kod,sys);
+			compiler.compile(kod, sys);
 		}
 		End();
-		
 
-		SetNextWindowPos(ImVec2(x*0.25, y * 0.7));
-		SetNextWindowSize(ImVec2(x* 0.75, y * 0.3));
-		Begin("Uzenetek", nullptr,flags);
+
+		SetNextWindowPos(ImVec2(x * 0.25, y * 0.7));
+		SetNextWindowSize(ImVec2(x * 0.75, y * 0.3));
+		Begin("Uzenetek", nullptr, flags);
 		BeginChild("Scroll Bar",
 			ImVec2(0, 0),
 			false,
 			ImGuiWindowFlags_AlwaysVerticalScrollbar);
 		for (int i = 0; i < compiler.getLog().size(); i++)
 		{
-			
+
 			TextWrapped(compiler.getLog()[i].c_str());
-			
+
 			Spacing();
 		}
 		EndChild();
@@ -250,7 +252,7 @@ int main() {
 
 
 	}
-	
+
 
 
 

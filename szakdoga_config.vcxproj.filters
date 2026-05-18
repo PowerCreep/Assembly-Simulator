@@ -108,4 +108,7 @@
       <Filter>Header Files\assemblysimulator</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="git-commands.sh" />
+  </ItemGroup>
 </Project>

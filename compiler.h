@@ -60,7 +60,7 @@ void Compiler::compile(string kod, cpu& cpu) {
 	// ill. konnyebb a valtozokat, fuggvenyeket futtatni
 	// a regex mukodik, ki tud olvasni szamokat ill valtozo neveket
 	// (persze a valtozo nevek csak betuket tartalmaznak)
-	while ((pos = temp.find("\n")) != std::string::npos) {
+	while ((pos = temp.find("\n")) != string::npos) {
 		sor = temp.substr(0, pos);
 		sorok.push_back(sor);
 		temp.erase(0, pos + 1);

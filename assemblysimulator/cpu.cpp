@@ -31,11 +31,11 @@ using namespace std;
         this->registers.insert(pair<string,memory>("ebp", ebp));
         this->registers.insert(pair<string,memory>("esi", esi));
         this->registers.insert(pair<string,memory>("edi", edi));
-        cpu_pit = vector<int32_t>();
+        this->pit = stack();
     }
 
     vector<int32_t>& cpu::getStack() {
-        return this->cpu_pit;
+        return this->pit.data;
     }
     void cpu::mov(string dest,string source) {
         this->registers[dest] = this->registers[source];
@@ -63,7 +63,10 @@ using namespace std;
         }
         return false;
     }
-
+    void cpu::addRegister(string name) {
+        memory newReg = memory();
+        this->registers.insert(pair<string, memory>(name, newReg));
+	}
 
 
 

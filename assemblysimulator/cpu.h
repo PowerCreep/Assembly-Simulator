@@ -15,7 +15,7 @@
         bool overflow;
         bool zero;
         map<string, memory> registers;
-        vector<int32_t> cpu_pit;
+        stack pit;
     public:
         cpu();
         void mov( string dest,  string source);
@@ -47,7 +47,7 @@
         friend class Compiler;
         friend int main();
         vector<int32_t>& getStack();
-
+		void addRegister(string name);
         //void cwd();
         //void cdq();
     };
