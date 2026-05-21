@@ -1,6 +1,7 @@
 #include <cstdint>
 #include <vector>
 #pragma once
+#include "memory.h"
 
 using namespace std;
 
@@ -13,6 +14,10 @@ protected:
 	vector<int32_t> data;
 public:
 	stack();
-	void push();
+	void push(memory& target);
+	void pop(memory& target);
+	void push(int32_t);
 	void pop();
+	string getLast();
+	int32_t operator[](int index);
 };

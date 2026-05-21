@@ -75,8 +75,8 @@ int main() {
 	compiler.addLog("Probald ki!");
 	while (!glfwWindowShouldClose(window)) {
 
-		double x = GetIO().DisplaySize.x;
-		double y = GetIO().DisplaySize.y;
+		float x = GetIO().DisplaySize.x;
+		float y = GetIO().DisplaySize.y;
 
 		//imgui + opengl init
 		glfwPollEvents();
@@ -141,18 +141,13 @@ int main() {
 		SetNextWindowSize(ImVec2(x * 0.25, y));
 
 		Begin("stats", nullptr, flags);
-
-		Text("Regiszterek: ");
-		Separator();
-
-
-		//scroll bar
-		BeginChild("##",
+		/*BeginChild("##",
 			ImVec2(0, 0),
 			false,
 			ImGuiWindowFlags_AlwaysVerticalScrollbar);
-
-
+		EndChild();*/
+		Text("Regiszterek: ");
+		Separator();
 		// regiszterek tartalma
 		for (auto& pair : sys.registers)
 		{
@@ -174,13 +169,20 @@ int main() {
 			Spacing();
 		}
 		Spacing();
+		// verem tartalma
 		Text("Verem: ");
-		Separator();
-
-
-		for (int i = sys.getStack().size() - 1; 0 < i; i--)
+		Separator(); 
+		BeginChild(
+			"verem_teteje",
+			ImVec2(0, 50),
+			true,
+			ImGuiWindowFlags_NoScrollbar
+		);
+		Text("Verem teteje");
+		EndChild();
+		for (unsigned int i = sys.getStack().size() - 1; 0 < i; i--)
 		{
-
+			
 			string name = to_string(i) + ". hely";
 			BeginChild(
 				name.c_str(),
@@ -191,12 +193,20 @@ int main() {
 
 			Text(name.c_str());
 			Separator();
-
-			Text("Ertek: %d", sys.getStack()[i]);
+			Text( "Ertek: %d", sys.pit[i]);
 
 			EndChild();
+			Spacing();
 		}
+		BeginChild(
+			"verem_alja",
+			ImVec2(0, 50),
+			true,
+			ImGuiWindowFlags_NoScrollbar
+		);
+		Text("Verem Alja");
 		EndChild();
+		Spacing();
 		End();
 
 
@@ -209,6 +219,7 @@ int main() {
 			compiler.clearLog();
 			compiler.addLog("Uj ures lap!");
 			kod = "";
+			sys = cpu();
 		}
 		if (Button("Kod forditas"))
 		{

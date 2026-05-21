@@ -34,7 +34,7 @@ using namespace std;
         this->pit = stack();
     }
 
-    vector<int32_t>& cpu::getStack() {
+    vector<int32_t> cpu::getStack() {
         return this->pit.data;
     }
     void cpu::mov(string dest,string source) {
@@ -45,7 +45,7 @@ using namespace std;
     }
     
     void cpu::add(string target,   int32_t val) {
-        this->registers[target] = val;
+        this->registers[target].full += val;
     }
     void cpu::add( string target,   string other) {
         this->registers[target].full += this->registers[other].full;

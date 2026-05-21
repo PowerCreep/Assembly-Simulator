@@ -27,88 +27,91 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
+    <ClCompile Include="$(ProjectDir)\assemblysimulator\cpu.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\assemblysimulator\cpu.cpp">
-      <Filter>Source Files\assemblysimulator</Filter>
+    <ClCompile Include="$(ProjectDir)\assemblysimulator\memory.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\assemblysimulator\memory.cpp">
-      <Filter>Source Files\assemblysimulator</Filter>
+    <ClCompile Include="$(ProjectDir)\assemblysimulator\stack.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\assemblysimulator\stack.cpp">
-      <Filter>Source Files\assemblysimulator</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui_impl_opengl3.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui_demo.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui_stdlib.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui_draw.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui_tables.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui_impl_glfw.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui_widgets.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui_impl_opengl3.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui_stdlib.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui_demo.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui_tables.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui_draw.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\imgui\imgui_widgets.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\szakdoga_config\imgui\imgui_impl_glfw.cpp">
-      <Filter>Source Files\imgui</Filter>
+    <ClCompile Include="$(ProjectDir)\main.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\szakdoga_config\assemblysimulator\memory.h">
-      <Filter>Header Files\assemblysimulator</Filter>
+    <ClInclude Include="$(ProjectDir)\assemblysimulator\cpu.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\assemblysimulator\stack.h">
-      <Filter>Header Files\assemblysimulator</Filter>
+    <ClInclude Include="$(ProjectDir)\assemblysimulator\memory.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\assemblysimulator\cpu.h">
-      <Filter>Header Files\assemblysimulator</Filter>
+    <ClInclude Include="$(ProjectDir)\assemblysimulator\stack.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imgui_impl_opengl3.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imconfig.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imgui_impl_opengl3_loader.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imgui_internal.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_glfw.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imgui_stdlib.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_opengl3.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imstb_rectpack.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_opengl3_loader.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imstb_textedit.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_internal.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imstb_truetype.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_stdlib.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imconfig.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imstb_rectpack.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imgui.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imstb_textedit.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\szakdoga_config\imgui\imgui_impl_glfw.h">
-      <Filter>Header Files\imgui</Filter>
+    <ClInclude Include="$(ProjectDir)\imgui\imstb_truetype.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="compiler.h">
-      <Filter>Header Files\assemblysimulator</Filter>
+    <ClInclude Include="$(ProjectDir)\compiler.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="git-commands.sh" />
+    <None Include="$(ProjectDir)\git-commands.sh" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="temp.txt" />
   </ItemGroup>
 </Project>

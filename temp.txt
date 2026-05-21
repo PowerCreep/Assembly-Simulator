@@ -1,0 +1,121 @@
+string temp = "";
+	this->logs = vector<string>();
+	vector<string> sorok;
+	string sor;
+	temp = kod;
+	sorok.clear();
+	size_t pos = 0;
+
+	// a sorok vectorba szervezese
+	// vegre lehet hajtani a soronkenti ugralast,
+	// ill. konnyebb a valtozokat, fuggvenyeket futtatni
+	// a regex mukodik, ki tud olvasni szamokat ill valtozo neveket
+	// (persze a valtozo nevek csak betuket tartalmaznak)
+	while ((pos = temp.find("\n")) != string::npos) {
+		sor = temp.substr(0, pos);
+		sorok.push_back(sor);
+		temp.erase(0, pos + 1);
+	}
+
+	//utolso sor
+	sorok.push_back(temp);
+
+
+
+void Compiler::singleLineCompile(string sor, cpu& cpu) {
+	int paramCount = numOfParams(sor);
+	//result = smatch();
+	//if (result.str(1) == "") {}
+	addLog("Parancs: " + sor + ", paremeterek szama: " + to_string(paramCount));
+			switch (paramCount)
+			{
+				
+			case(0):
+				//parancs parameter nelkul, pl "ret"
+				//regex_match(sor, result, this->commandPatterns[0]);
+				regex_match(sor, result, this->commandPatterns[0]);
+				addLog(result.str());
+				if (result.str() == "pop") {
+					addLog("meghivva pop");
+				}
+				break;
+
+			
+				
+			case 1:
+				//parancs egy parameterrel, pl "inc eax"
+				//regex_match(sor, result, this->commandPatterns[1]);
+				addLog(result.str());
+				addLog(sor);
+				break;
+
+				
+			case 2:
+				//parancs ket parameterrel, pl "mov eax, 5" vagy "mov eax, ebx"
+				//regex_match(sor, result, this->commandPatterns[2]);
+				addLog(result.str());
+				addLog(sor);
+				regex_match(sor, result, this->commandPatterns[2]);
+				if (result.str(1) == "mov") {
+					if (cpu.registerExists(result.str(3)) && cpu.registerExists(result.str(2))) {
+						cpu.mov(result.str(2), result.str(3));
+						addLog(result.str(2) + " regiszter helyere lett mozgatva a " + result.str(3) + " erteke");
+						break;
+					}
+					try
+					{
+						if (cpu.registerExists(result.str(2))) {
+							// a stoi dob exceptiont, ha nem szamot kap stringkent
+							int num = stoi(result.str(3));
+							cpu.mov(result.str(2), num);
+							this->logs.push_back("mov eredmenye a " + result.str(2) + " regiszteren: " + to_string(num));
+							break;
+						}
+					}
+					catch (const std::exception&) {
+						addLog("Ervenytelen erteket kapott a regiszter! (Biztos szamot adtal meg?): " + result.str(3));
+						break;
+					};
+				}
+				if (result.str(1) == "add") {
+					if (cpu.registerExists(result.str(3)) && cpu.registerExists(result.str(2))) {
+						cpu.add(result.str(2), result.str(3));
+						this->logs.push_back("add eredmenye a kovetkezo regiszterre kerult: " + result.str(2));
+						break;
+					}
+					else
+					{
+						try
+						{
+							if (cpu.registerExists(result.str(2))) {
+								// a stoi dob exceptiont, ha nem szamot kap stringkent
+								int num = stoi(result.str(3));
+								cpu.add(result.str(2), result.str(3));
+								this->logs.push_back("add eredmenye a kovetkezo regiszterre kerult: " + result.str(2));
+							}
+
+
+						}
+						catch (const std::exception&) {
+							this->logs.push_back("Ervenytelen erteket kapott a regiszter! (Biztos szamot/regiszter nevet adtal meg?): " + result.str(3));
+						};
+					}
+				}
+				break;
+			case 3:
+				//blokkok neve a kodban, pl ".data"
+				//regex_match(sor, result, this->commandPatterns[2]);
+				addLog(result.str());
+				addLog(sor);
+				break;
+			case 4:
+				//kodban cimke neve es helye, pl "main:"
+				//regex_match(sor, result, this->commandPatterns[2]);
+				addLog(result.str());
+				addLog(sor);
+				break;
+			default:
+				addLog("Hibas parametereket adtal meg az utasitasnak, vagy nem letezo fuggvenyt hasznaltal: " + sor);
+				break;
+			}
+}

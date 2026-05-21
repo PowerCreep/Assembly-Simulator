@@ -46,7 +46,7 @@
         void mov(string dest, int32_t val);
         friend class Compiler;
         friend int main();
-        vector<int32_t>& getStack();
+        vector<int32_t> getStack();
 		void addRegister(string name);
         //void cwd();
         //void cdq();
