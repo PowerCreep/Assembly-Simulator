@@ -10,10 +10,16 @@
 #pragma once
     class cpu {
     protected:
+        //carry flag, true ha van maradek, false ha nincs
         bool carry;
+		//sign flag, true ha a szam negativ, false ha pozitiv
         bool sign;
+		//overflow flag, true ha a muvelet eredmenye nagyobb mint amit a regiszter tarolni tud, false ha nem
         bool overflow;
+		//zero flag, true ha a muvelet eredmenye 0, false ha nem
         bool zero;
+        //a parity flag, true ha paros, false ha paratlan
+		bool parity;
         map<string, memory> registers;
         stack pit;
     public:
@@ -25,12 +31,12 @@
         void sub(string target, string register_name);
 
         void mul(string src);
-        void mul(string target, int val);
+        void mul(string target, int32_t val);
         void mul(string target, string src);
         void imul(string src);
         void imul(string target, string src);
-        void imul(string target, int val);
-        void imul(string target, string src, int val);
+        void imul(string target, int32_t val);
+        void imul(string target, string src, int32_t val);
 
 
         void div(string target);
@@ -48,8 +54,17 @@
         friend int main();
         vector<int32_t> getStack();
 		void addRegister(string name);
-        //void cwd();
-        //void cdq();
+        void cmp(string target, string src);
+        
+        void cmp(string target, int32_t src);
+		void resetFlags();
+        void add(int& first, int& second);
+		void sub(int& first, int& second);
+        void mul(int first);
+        void inc(int& target);
+        void neg(int& target);
+        void dec(int& target);
+		void div(int& first);
     };
 
 

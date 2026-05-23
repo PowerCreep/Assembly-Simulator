@@ -16,8 +16,10 @@ public:
 	stack();
 	void push(memory& target);
 	void pop(memory& target);
-	void push(int32_t);
+	void push(int&);
 	void pop();
 	string getLast();
 	int32_t operator[](int index);
+	void pop(int32_t& target);
+
 };

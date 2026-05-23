@@ -72,6 +72,13 @@ int main() {
 	compiler.addLog("Udvozollek!");
 	compiler.addLog("Ez az AssemblySzimulator, amit arra terveztek, hogy egyszeruen");
 	compiler.addLog("es konnyen ertelmezhetoen bemutassa az x86 Intel Assembly mukodeset.");
+	compiler.addLog("Fontos tudnivalok:");
+	compiler.addLog("A foglalt memoriablokkokra a cimzesi forma: eltolas[bazis][skala*index]");
+	
+	compiler.addLog("Pelda: ADAT1 DD 8, ADAT1 memoriacim-erteke: 4, ezutan ADAT2 DD 13, ADAT2 memoriacim-erteke: 8");
+	//compiler.addLog("Operandusai: ELTOLAS: memoriacim, BAZIS regiszter, memoriacim neve vagy szam, SKALA: szam, INDEX: regiszter, memoriacim vagy szam");
+	compiler.addLog("Minden operandusra szukseg van a helyes cimzeshez, pelda: 4[0][0*4] az ADAT1-ben tarolt ertek (8)");
+	compiler.addLog("Masodik pelda: 4[4][0*1] ADAT2-ben tarolt ertek: (13)");
 	compiler.addLog("Probald ki!");
 	while (!glfwWindowShouldClose(window)) {
 
