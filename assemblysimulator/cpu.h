@@ -20,10 +20,11 @@
         bool zero;
         //a parity flag, true ha paros, false ha paratlan
 		bool parity;
-        map<string, memory> registers;
+        map<string, Register> registers;
         stack pit;
     public:
         cpu();
+        void mov(string dest, int32_t val);
         void mov( string dest,  string source);
         void add(string target, int32_t val);
         void add(string target, string register_name);
@@ -49,7 +50,7 @@
         void neg(string target);
 
         bool registerExists(string name);
-        void mov(string dest, int32_t val);
+        
         friend class Compiler;
         friend int main();
         vector<int32_t> getStack();
@@ -58,13 +59,18 @@
         
         void cmp(string target, int32_t src);
 		void resetFlags();
-        void add(int& first, int& second);
+        
 		void sub(int& first, int& second);
         void mul(int first);
         void inc(int& target);
         void neg(int& target);
         void dec(int& target);
 		void div(int& first);
+        void add(int& first, int& second);
+
+
+        void push(string target);
+        void pop(string target);
     };
 
 

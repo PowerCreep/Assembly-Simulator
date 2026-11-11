@@ -14,16 +14,16 @@ stack::stack() {
 	this->data = vector<int32_t>();
 	this->data.push_back(-1);
 }
-void stack::push(memory& target) {
+void stack::push(Register& target) {
 	this->data.push_back(target.getFull());
-	target = memory(-1);
+	target = Register(-1);
 }
-void stack::pop(memory& target) {
+void stack::pop(Register& target) {
 	if (data.empty())
 	{
 		return;
 	}
-	target = memory(this->data.back());
+	target = Register(this->data.back());
 	this->data.pop_back();
 }
 void stack::push(int& target) {

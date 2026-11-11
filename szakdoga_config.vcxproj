@@ -248,6 +248,8 @@
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Final|Win32'">$(ProjectDir)\imgui;$(ProjectDir)\assemblysimulator;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Final|x64'">$(ProjectDir)\imgui;$(ProjectDir)\assemblysimulator;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
+    <ClCompile Include="LineProcessor.cpp" />
+    <ClCompile Include="Register.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(ProjectDir)\assemblysimulator\cpu.h" />
@@ -264,6 +266,8 @@
     <ClInclude Include="$(ProjectDir)\imgui\imstb_textedit.h" />
     <ClInclude Include="$(ProjectDir)\imgui\imstb_truetype.h" />
     <ClInclude Include="$(ProjectDir)\compiler.h" />
+    <ClInclude Include="LineProcessor.h" />
+    <ClInclude Include="Register.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="$(ProjectDir)\git-commands.sh" />

@@ -6,7 +6,7 @@
 
 
 using namespace std;
-class memory {
+class Register {
     friend class cpu;
 protected:
     string content;
@@ -20,9 +20,9 @@ protected:
     };
 
 public:
-    memory();
-    memory(int32_t newFull);
-    memory(int8_t& newLow, int8_t& newHigh);
+    Register();
+    Register(int32_t newFull);
+    Register(int8_t& newLow, int8_t& newHigh);
 
     //Setters
 
@@ -39,7 +39,7 @@ public:
     int8_t getHigh()const;
 
     //Utilities
-    void operator=(const memory& other);
+    void operator=(const Register& other);
 };
 
 

@@ -27,85 +27,97 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Register.cpp">
+      <Filter>Source Files\assemblysimulator</Filter>
+    </ClCompile>
+    <ClCompile Include="LineProcessor.cpp">
+      <Filter>Source Files\assemblysimulator</Filter>
+    </ClCompile>
     <ClCompile Include="$(ProjectDir)\assemblysimulator\cpu.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="$(ProjectDir)\assemblysimulator\memory.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="$(ProjectDir)\assemblysimulator\stack.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui_demo.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui_draw.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui_impl_glfw.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui_impl_opengl3.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui_stdlib.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui_tables.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\imgui\imgui_widgets.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\main.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\assemblysimulator</Filter>
+    </ClCompile>
+    <ClCompile Include="$(ProjectDir)\assemblysimulator\memory.cpp">
+      <Filter>Source Files\assemblysimulator</Filter>
+    </ClCompile>
+    <ClCompile Include="$(ProjectDir)\assemblysimulator\stack.cpp">
+      <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="$(ProjectDir)\assemblysimulator\cpu.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Register.h">
+      <Filter>Header Files\assemblysimulator</Filter>
     </ClInclude>
-    <ClInclude Include="$(ProjectDir)\assemblysimulator\memory.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\assemblysimulator\stack.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imconfig.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imgui.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_glfw.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_opengl3.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_opengl3_loader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imgui_internal.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imgui_stdlib.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imstb_rectpack.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imstb_textedit.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="$(ProjectDir)\imgui\imstb_truetype.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="LineProcessor.h">
+      <Filter>Header Files\assemblysimulator</Filter>
     </ClInclude>
     <ClInclude Include="$(ProjectDir)\compiler.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\assemblysimulator\cpu.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imconfig.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_glfw.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_opengl3.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_impl_opengl3_loader.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_internal.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imgui_stdlib.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imstb_rectpack.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imstb_textedit.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\imgui\imstb_truetype.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\assemblysimulator\memory.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="$(ProjectDir)\assemblysimulator\stack.h">
+      <Filter>Header Files\assemblysimulator</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

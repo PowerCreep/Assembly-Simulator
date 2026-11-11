@@ -5,22 +5,22 @@
 
     //Ellenorzesre var 
 
-    memory::memory() {
+    Register::Register() {
         this->low = 0;
         this->high = 0;
         this->full = 0;
     }
-    memory::memory(int32_t newFull) {
+    Register::Register(int32_t newFull) {
         this->low = 0;
         this->high = 0;
         this->full = newFull;
     }
-    memory::memory(int8_t& newLow, int8_t& newHigh) {
+    Register::Register(int8_t& newLow, int8_t& newHigh) {
         this->full = 0;
         this->low = newHigh;
         this->high = newLow;
     }
-    void memory::operator=(const memory& other) {
+    void Register::operator=(const Register& other) {
         this->upper = other.getUpper();
         this->full = other.getFull();
         this->low = other.getLow();
@@ -29,31 +29,31 @@
 
     //Setters
 
-    void memory::setFull(int32_t& newFull) {
+    void Register::setFull(int32_t& newFull) {
         this->full = newFull;
     }
-    void memory::setUpper(int16_t& newUpper) {
+    void Register::setUpper(int16_t& newUpper) {
         this->upper = newUpper;
     }
-    void memory::setLow(int8_t& newLow) {
+    void Register::setLow(int8_t& newLow) {
         this->low = newLow;
     }
-    void memory::setHigh(int8_t& newHigh) {
+    void Register::setHigh(int8_t& newHigh) {
         this->high = newHigh;
     }
 
     //Getters
-    int16_t memory::getUpper()const{
+    int16_t Register::getUpper()const{
         return this->upper;
     }
 
-    int32_t memory::getFull()const{
+    int32_t Register::getFull()const{
         return this->full;
     }
-    int8_t memory::getLow()const{
+    int8_t Register::getLow()const{
         return this->low;
     }
-    int8_t memory::getHigh()const{
+    int8_t Register::getHigh()const{
         return this->high;
     }
 

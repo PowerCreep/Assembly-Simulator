@@ -159,7 +159,7 @@ int main() {
 		for (auto& pair : sys.registers)
 		{
 			const std::string& name = pair.first;
-			memory& val = pair.second;
+			Register& val = pair.second;
 			BeginChild(
 				name.c_str(),
 				ImVec2(0, 50),

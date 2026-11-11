@@ -11,6 +11,7 @@ protected:
 	//eltaroja a regex_Search vegeredmenyet
 	smatch result;
 	bool ranMain;
+	//tarolja a regex mintakat, amikkel fel lehet ismerni a kodsorokban az utasitasokat, szegmenseket, deklaraciokat, stb
 	vector<regex> commandPatterns;
 	//a felhasznalonak szant logokat tarolja, pl a vegrehajtott parancsok eredmenyeit, hibauzeneteket
 	vector<string> logs;
@@ -26,7 +27,6 @@ protected:
 	//memoriakezeleshez hasznalt regex, felismeri a memoriacimeket
 	regex singleOpMemory;
 	regex multipleOpMemory;
-	//regex address;
 public:
 	Compiler();
 	~Compiler();
@@ -218,9 +218,7 @@ void Compiler::declareData(const int begin, const int end) {
 
 		}
 	}
-
 }
-
 Compiler::Compiler()
 {
 	this->returnLine = -1;
@@ -237,17 +235,15 @@ Compiler::Compiler()
 	// megtal egy parameter nelkuli utasítást, pl "ret"
 	regex zeroOp = regex("^[\\s]*([a-zA-Z]+)[\\s]*$");
 	//megtalal egy  1 parameteres utasítást, pl "inc eax"
-	
+	regex singleOp = regex("^[\\s]*([a-zA-Z]+)[\\s]+(([a-zA-Z]+|[0-9]+)|(([a-zA-Z]+)\\[([a-zA-Z]+|[0-9]+)\\]\\[([0-9]+)\\*([a-zA-Z]+|[0-9]+)\\]))[\\s]*$");
 	//megtalal egy .nev formatumu szegmenst, pl ".data"
 	regex dotName_segment = regex("^[\\s]*([.])([a-zA-Z]+)[\\s]*$");
 	//megtalal egy nev: formatumu szegmenst, pl "main:"
 	regex nameColon_segment = regex("[\\s]*([a-zA-Z]+)([:])[\\s]*$");
-	regex singleOp = regex("^[\\s]*([a-zA-Z]+)[\\s]+(([a-zA-Z]+|[0-9]+)|(([a-zA-Z]+)\\[([a-zA-Z]+|[0-9]+)\\]\\[([0-9]+)\\*([a-zA-Z]+|[0-9]+)\\]))[\\s]*$");
 	regex singleOpWithMemory = regex("^[\\s]*([a-zA-Z]+)[\\s]+([a-zA-Z]+|[0-9]+)[\\s]*$");
 	regex singleOpMemory = regex("^[\\s]*([a-zA-Z]+)[\\s]+(([a-zA-Z]+)\\[([a-zA-Z]+|[0-9]+)\\]\\[([0-9]+)\\*([a-zA-Z]+|[0-9]+)\\])[\\s]*$");
 	regex multipleOpMemory = regex("^[\\s]*([a-zA-Z]+[0-9]*)[\\s]*([dD][bB]|[dD][dD]|[dD][wW])[\\s]*(([0-9]+)[\\s|\\,]+([0-9]+[\\s|\\,]*)+)+$");
 	regex twoOpWithMemory = regex("^[\\s]*([a-zA-Z]+)[\\s]+(([a-zA-Z]+)|(([a-zA-Z]+)\\[([a-zA-Z]+|[0-9]+)\\]\\[([0-9]+)\\*([a-zA-Z]+|[0-9]+)\\]))[\s]*[\\,][\\s]*(([a-zA-Z]+)\\[([a-zA-Z]+|[0-9]+)\\]\\[([0-9]+)\\*([a-zA-Z]+|[0-9]+)\\])[\\s]*$");
-	regex address = regex();
 	bool ranMain = false;
 	this->commandPatterns = vector<regex>{ zeroOp, singleOp, doubleOp,  dotName_segment, nameColon_segment,singleOpWithMemory, twoOpWithMemory };
 }
@@ -271,10 +267,10 @@ string Compiler::LowerCase(string str) {
 void Compiler::compile(string kod, cpu& cpu) {
 	formLinesVector(kod);
 	findSegments();
-	addLog("Kod Beolvasva:");
+	addLog("Kod Beolvasva:");	
 	for (size_t i = 0; i < this->lines.size(); i++)
 	{	
-		singleLineCompile(this->lines[i], cpu, i);
+		singleLineCompile(this->lines[i], cpu, i); 
 		continue;
 	}
 }
@@ -371,7 +367,7 @@ void Compiler::singleLineCompile(string sor, cpu& cpu, size_t& lineIndex) {
 			this->ranMain = true;
 		}
 		//i a command patterns indexe, "i < 5" parancsok nem dolgoznak fel memoriacimeket, ezert elore vannak helyezve,
-		// mashogy mukodnek a vezerleseik ezert nem is lehet oket egybevenni a memoriacimeket kezelokkel,
+		//mashogy mukodnek a vezerleseik ezert nem is lehet oket egybevenni a memoriacimeket kezelokkel,
 		//es konnyebb oket elkuloniteni a fejlesztokornyezetben (meg ha ez a megoldas nem is a legszebb)
 		if (i < 5)
 		{
@@ -381,6 +377,7 @@ void Compiler::singleLineCompile(string sor, cpu& cpu, size_t& lineIndex) {
 				{
 					returnLine = lineIndex;
 					addLog("A program meghivta a(z) " + LowerCase(result.str(2)) + " fuggvenyt (CALL)!");
+					cpu.getStack().push_back(lineIndex);
 					lineIndex = segments[LowerCase(result.str(2))];
 					continue;
 				}

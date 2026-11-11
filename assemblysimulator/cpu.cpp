@@ -12,27 +12,27 @@ using namespace std;
 
 
     cpu::cpu() {
-        memory eax = memory();
-        memory ebx = memory();
-        memory ecx = memory();
-        memory edx = memory();
-        memory esp = memory();
-        memory ebp = memory();
-        memory esi = memory();
-        memory edi = memory();
+        Register eax = Register();
+        Register ebx = Register();
+        Register ecx = Register();
+        Register edx = Register();
+        Register esp = Register();
+        Register ebp = Register();
+        Register esi = Register();
+        Register edi = Register();
         this->carry = false;
         this->sign = false;
         this->overflow = false;
         this->zero = false;
         this->parity = false;
-        this->registers.insert(pair<string,memory>("eax",eax));
-        this->registers.insert(pair<string,memory>("ebx",ebx));
-        this->registers.insert(pair<string,memory>("ecx",ecx));
-        this->registers.insert(pair<string,memory>("edx",edx));
-        this->registers.insert(pair<string,memory>("esp", esp));
-        this->registers.insert(pair<string,memory>("ebp", ebp));
-        this->registers.insert(pair<string,memory>("esi", esi));
-        this->registers.insert(pair<string,memory>("edi", edi));
+        this->registers.insert(pair<string,Register>("eax",eax));
+        this->registers.insert(pair<string,Register>("ebx",ebx));
+        this->registers.insert(pair<string,Register>("ecx",ecx));
+        this->registers.insert(pair<string,Register>("edx",edx));
+        this->registers.insert(pair<string,Register>("esp", esp));
+        this->registers.insert(pair<string,Register>("ebp", ebp));
+        this->registers.insert(pair<string,Register>("esi", esi));
+        this->registers.insert(pair<string,Register>("edi", edi));
         this->pit = stack();
     }
 
@@ -48,8 +48,8 @@ using namespace std;
     }
     //hozzaad egy ures regisztert az eddig taroltakhoz
     void cpu::addRegister(string name) {
-        memory newReg = memory();
-        this->registers.insert(pair<string, memory>(name, newReg));
+        Register newReg = Register();
+        this->registers.insert(pair<string, Register>(name, newReg));
     }
     //cmp utasitas, csak osszeveti az ertekeket, nem valtoztatja oket, flageket allit
     void cpu::cmp(string target, string src) {
@@ -248,7 +248,7 @@ using namespace std;
         this->registers[target].full *= (this->registers[src].full * val);
     }
     void cpu::imul(string src) {
-        this->registers["eax"].full *= this->registers[src].full;
+        this->registers[src].full *= this->registers["eax"].full;
     }
     void cpu::sub(int& first, int& second) {
         if (first - second > INT32_MAX)
@@ -293,5 +293,21 @@ using namespace std;
         this->parity = 1;
         this->zero = 1;
         target *= -1;
+    }
+
+
+    void cpu::push(string target) {
+        if (registerExists(target))
+        {
+            this->pit.data.push_back(this->registers[target].full);
+        }
+		
+    }
+    void cpu::pop(string target) {
+        if (!this->pit.data.empty() && registerExists(target))
+        {
+            this->registers[target].full = this->pit.data.back();
+        }
+		
     }
 

@@ -14,8 +14,10 @@ protected:
 	vector<int32_t> data;
 public:
 	stack();
-	void push(memory& target);
-	void pop(memory& target);
+	void push(Register& target);
+	void pop(Register& target);
+	void push(string target);
+	void pop(string target);
 	void push(int&);
 	void pop();
 	string getLast();
