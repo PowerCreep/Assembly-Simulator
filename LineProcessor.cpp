@@ -225,20 +225,105 @@ bool LineProcessor::callArithmeticCommands(vector<string> command, cpu& cpu2){
 	}
 	return false;
 }
+
+
+//rethez canstoi kell elotte mindenkeppen
 bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
-	if (command[0] == "call") {}
-	if (command[0] == "ret") {}
-	if (command[0] == "jmp") {}
-	if (command[0] == "jno") {}
-	if (command[0] == "jo") {}
-	if (command[0] == "jnp") {}
-	if (command[0] == "jp") {}
-	if (command[0] == "jns") {}
-	if (command[0] == "js") {}
-	if (command[0] == "jnc") {}
-	if (command[0] == "jc") {}
-	if (command[0] == "jnz") {}
-	if (command[0] == "jz") {}
+	if (command[0] == "call") {
+		if (cpu2.call(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+
+	}
+
+	//stacket at kell irni ehhez, placeholderkent itt a kidolgozas
+	if (command[0] == "ret") {
+		if (cpu2.ret(this->currentLine))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jmp") {
+		if (cpu2.jmp(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jno") {
+		if (cpu2.jno(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jo") {
+		if (cpu2.jo(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jnp") {
+		if (cpu2.jnp(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jp") {
+		if (cpu2.jp(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jns") {
+		if (cpu2.jns(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "js") {
+		if (cpu2.js(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jnc") {
+		if (cpu2.jnc(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jc") {
+	
+		if (cpu2.jc(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jnz") {
+		if (cpu2.jnz(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
+	if (command[0] == "jz") {
+		if (cpu2.jz(this->currentLine, command[1], this->segments))
+		{
+			//szoveg
+			return true;
+		}
+	}
 	return false;
 }
 
@@ -300,4 +385,13 @@ bool LineProcessor::canStoI(string str) {
 	{
 		return false;
 	}
+}
+
+
+LineProcessor::~LineProcessor() {
+	this->commandPatterns.clear();
+	this->memoryPatterns.clear();
+	this->logs.clear();
+	this->data.clear();
+	this->segments.clear();
 }

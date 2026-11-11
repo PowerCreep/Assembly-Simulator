@@ -396,6 +396,8 @@ void Compiler::singleLineCompile(string sor, cpu& cpu, size_t& lineIndex) {
 				addLog("Nem letezeik ilyen szegmens : " + LowerCase(result.str(2)));
 				continue;
 			}
+
+
 			if (LowerCase(result.str(1)) == "jno") {
 				if (!cpu.overflow)
 				{

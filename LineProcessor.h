@@ -28,6 +28,9 @@ protected:
 	//[1]:
 	vector<regex> memoryPatterns;
 	vector<string> logs;
+	map<string, int > data;
+	map<string, int> segments;
+	int currentLine;
 public:
 	LineProcessor();
 	~LineProcessor();

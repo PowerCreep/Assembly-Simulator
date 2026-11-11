@@ -69,11 +69,28 @@
         void add(int& first, int& second);
 
 
-        void push(string target);
-        void pop(string target);
+        bool push(string target);
+        bool pop(string target);
+
+
+
+        bool call(int& index, string target, map<string, int> segments);
+        bool ret(int& index);
+
+        bool jmp(int& index, string target, map<string, int> segments);
+        bool jno(int& index, string target, map<string, int> segments);
+        bool jo(int& index, string target, map<string, int> segments);
+        bool jnp(int& index, string target, map<string, int> segments);
+        bool jp(int& index, string target, map<string, int> segments);
+        bool jns(int& index, string target, map<string, int> segments);
+        bool js(int& index, string target, map<string, int> segments);
+        bool jnc(int& index, string target, map<string, int> segments);
+        bool jc(int& index, string target, map<string, int> segments);
+        bool jnz(int& index, string target, map<string, int> segments);
+        bool jz(int& index, string target, map<string, int> segments);
     };
 
 
 
 #endif //CPU_H
- 
+    

@@ -6,7 +6,7 @@
 using namespace std;
 
 
-//TBA
+//Nagyreszt deprecated, kovi alkalommal fixeles
 class stack {
 	friend class cpu;
 

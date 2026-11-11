@@ -296,18 +296,123 @@ using namespace std;
     }
 
 
-    void cpu::push(string target) {
+    bool cpu::push(string target) {
         if (registerExists(target))
         {
             this->pit.data.push_back(this->registers[target].full);
         }
 		
     }
-    void cpu::pop(string target) {
+    bool cpu::pop(string target) {
         if (!this->pit.data.empty() && registerExists(target))
         {
             this->registers[target].full = this->pit.data.back();
         }
 		
+    }
+
+    bool cpu::call(int& index, string target, map<string,int> segments) {
+        if (segments[target] != 0)
+        {
+            push(to_string(index));
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::ret(int& index) {
+        if (!this->pit.data.empty())
+        {
+			index = stoi(this->pit.getLast()); return true;
+        }
+        return false;
+    }
+
+    bool cpu::jmp(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0)
+        {
+            index = segments[target]; return true;
+        }
+        return false;
+    }
+    bool cpu::jno(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && !this->overflow)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jo(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && this->overflow)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jnp(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && !this->parity)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jp(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && this->parity)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jns(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && !this->sign)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::js(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && this->sign)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jnc(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && !this->carry)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jc(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && this->carry)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jnz(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && !this->zero)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
+    }
+    bool cpu::jz(int& index, string target, map<string, int> segments) {
+        if (segments[target] != 0 && this->zero)
+        {
+            index = segments[target];
+            return true;
+        }
+        return false;
     }
 
