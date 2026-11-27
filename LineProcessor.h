@@ -22,10 +22,7 @@ protected:
 	//[5]: 1 argumentumos utasítások, amik memóriacímeket használnak, pl "mov eax, [ebx+4*ecx]", "add [eax], ebx", stb
 	//[6]: 2 argumentumos utasítások, amik memóriacímeket használnak, pl "mov [eax], ebx", "add [ebx+4*ecx], edx", stb
 	vector<regex> commandPatterns;
-
-	//memoriakezeleshez hasznalt regex, felismeri a memoriacimeket
-	//[0]:
-	//[1]:
+	
 	vector<regex> memoryPatterns;
 	vector<string> logs;
 	map<string, int > data;
@@ -34,12 +31,13 @@ protected:
 public:
 	LineProcessor();
 	~LineProcessor();
+	bool segmentExists(string name);
+	bool isAddress(string name);
 	
-
 
 	
 	void processSingleLine(string line, cpu& cpu);
-	void processAllLines(vector<string> lines, cpu& cpu);
+	void processAllLines(string lines, cpu& cpu);
 
 
 
@@ -91,7 +89,8 @@ public:
 	pair<int, string> ItoBinary(int num);
 	int BinaryToI(string binary);
 	int BinaryToI(int binary);
-
+	vector<string> formLinesVector(string code);
+	void findSegments(vector<string> lines);
 };
 
 

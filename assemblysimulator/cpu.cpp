@@ -213,7 +213,7 @@ using namespace std;
         }
         this->registers["eax"].full = abs(first) * abs(this->registers["eax"].full);
     }
-    void cpu::div(int& first) {
+    void cpu::div(int first) {
         if (this->registers["edx"].full != 0)
         {
             return;
@@ -297,24 +297,42 @@ using namespace std;
 
 
     bool cpu::push(string target) {
-        if (registerExists(target))
+        try
         {
             this->pit.data.push_back(this->registers[target].full);
+            return true;
+        }
+        catch (const std::exception&)
+        {
+            return false;
         }
 		
     }
+    bool cpu::push(int target) {
+        try
+        {
+            this->pit.data.push_back(target);
+        }
+        catch (const std::exception&)
+        {
+            return false;
+        }
+        
+
+    }
     bool cpu::pop(string target) {
-        if (!this->pit.data.empty() && registerExists(target))
+        if (!this->pit.data.empty())
         {
             this->registers[target].full = this->pit.data.back();
+            return true;
         }
-		
+        return false;
     }
 
     bool cpu::call(int& index, string target, map<string,int> segments) {
         if (segments[target] != 0)
         {
-            push(to_string(index));
+			//this->pit.data.push_back(index);
             index = segments[target];
             return true;
         }

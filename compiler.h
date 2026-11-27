@@ -334,7 +334,7 @@ void Compiler::singleLineCompile(string sor, cpu& cpu, size_t& lineIndex) {
 			}
 			catch (const std::exception&) {
 				cpu.cmp(LowerCase(result.str(2)), stoi(LowerCase(LowerCase(result.str(3)))));
-				addLog(("A CMP megvaltoztatta a flag-eket, uj ertekek: CF = %s, SF = %s, PF = %s, OF = %s, ZF = %s"));//, to_string(cpu.carry), to_string(cpu.sign), to_string(cpu.parity), to_string(cpu.overflow), to_string(cpu.zero)));
+				addLog(("A CMP megvaltoztatta a flag-eket, uj ertekek: CF = %s, SF = %s, PF = %s, OF = %s, ZF = %s", to_string(cpu.carry), to_string(cpu.sign), to_string(cpu.parity), to_string(cpu.overflow), to_string(cpu.zero)));
 				addLog("cmp regiszterrel");
 				continue;
 			}

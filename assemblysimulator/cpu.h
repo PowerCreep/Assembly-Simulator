@@ -65,17 +65,17 @@
         void inc(int& target);
         void neg(int& target);
         void dec(int& target);
-		void div(int& first);
+		void div(int first);
         void add(int& first, int& second);
 
-
+        bool push(int target);
         bool push(string target);
         bool pop(string target);
 
 
 
         bool call(int& index, string target, map<string, int> segments);
-        bool ret(int& index);
+        bool ret(int& index); 
 
         bool jmp(int& index, string target, map<string, int> segments);
         bool jno(int& index, string target, map<string, int> segments);
@@ -88,6 +88,13 @@
         bool jc(int& index, string target, map<string, int> segments);
         bool jnz(int& index, string target, map<string, int> segments);
         bool jz(int& index, string target, map<string, int> segments);
+
+
+
+        pair<string, int> getDataAtAddress(string base);
+        pair<string, int> getDataAtAddress(string base, string index);
+        pair<string, int> getDataAtAddress(string base, string displacement);
+        pair<string, int> getDataAtAddress(string base, string index, string displacement);
     };
 
 
