@@ -6,6 +6,8 @@
 #include"map"
 #include "assemblysimulator/cpu.h"
 #include "compiler.h"
+#include "LineProcessor.h"
+#include "Ram.h"
 
 
 
@@ -32,11 +34,13 @@
 
 using namespace ImGui;
 using namespace std;
-
+LineProcessor lineProcessor = LineProcessor();
 
 cpu sys = cpu();
 Compiler compiler = Compiler();
 string kod = "";
+bool processing = false;
+vector<string>lines = vector<string>();
 
 int main() {
 
@@ -69,17 +73,17 @@ int main() {
 
 
 
-	compiler.addLog("Udvozollek!");
-	compiler.addLog("Ez az AssemblySzimulator, amit arra terveztek, hogy egyszeruen");
-	compiler.addLog("es konnyen ertelmezhetoen bemutassa az x86 Intel Assembly mukodeset.");
-	compiler.addLog("Fontos tudnivalok:");
-	compiler.addLog("A foglalt memoriablokkokra a cimzesi forma: eltolas[bazis][skala*index]");
+	//TBA uj kezdoszoveg a lineprocessorban
+
+	//compiler.addLog("Udvozollek!");
+	//compiler.addLog("Ez az AssemblySzimulator, amit arra terveztek, hogy egyszeruen");
+	//compiler.addLog("es konnyen ertelmezhetoen bemutassa az x86 Intel Assembly mukodeset.");
+	//compiler.addLog("Fontos tudnivalok:");
+	//compiler.addLog("A foglalt memoriablokkokra a cimzesi forma: eltolas[bazis][skala*index]");
 	
-	compiler.addLog("Pelda: ADAT1 DD 8, ADAT1 memoriacim-erteke: 4, ezutan ADAT2 DD 13, ADAT2 memoriacim-erteke: 8");
+	//compiler.addLog("Pelda: ADAT1 DD 8, ADAT1 memoriacim-erteke: 4, ezutan ADAT2 DD 13, ADAT2 memoriacim-erteke: 8");
 	//compiler.addLog("Operandusai: ELTOLAS: memoriacim, BAZIS regiszter, memoriacim neve vagy szam, SKALA: szam, INDEX: regiszter, memoriacim vagy szam");
-	compiler.addLog("Minden operandusra szukseg van a helyes cimzeshez, pelda: 4[0][0*4] az ADAT1-ben tarolt ertek (8)");
-	compiler.addLog("Masodik pelda: 4[4][0*1] ADAT2-ben tarolt ertek: (13)");
-	compiler.addLog("Probald ki!");
+	
 	while (!glfwWindowShouldClose(window)) {
 
 		float x = GetIO().DisplaySize.x;
@@ -108,117 +112,165 @@ int main() {
 		// amitol platformfuggetlen is lesz a szoftver.
 		// https://github.com/aiekick/ImGuiFileDialog
 
-		/*
-		SetNextWindowSize(ImVec2(x, y * 0.005));
-		SetNextWindowPos(ImVec2(0, 0));
 
-		Begin("menu", nullptr, ImGuiWindowFlags_MenuBar + ImGuiWindowFlags_NoMove + ImGuiWindowFlags_NoTitleBar + ImGuiWindowFlags_NoResize );
 
-		if (BeginMenuBar())
-		{
-			if (BeginMenu("File"))
-			{
-				if (MenuItem("Open")) {
-					char filename[MAX_PATH] = { 0 };
+		
+	
 
-					OPENFILENAMEA ofn = { 0 };
-					ofn.lStructSize = sizeof(ofn);
-					ofn.hwndOwner = nullptr;
-					ofn.lpstrFilter = "All Files\0*.*\0";
-					ofn.lpstrFile = filename;
-					ofn.nMaxFile = MAX_PATH;
-					ofn.Flags = OFN_EXPLORER | OFN_FILEMUSTEXIST;
-
-					if (GetOpenFileNameA(&ofn))
-						compiler.addLog("File successfully loaded!");
-				}
-				if (MenuItem("Save")) {
-					compiler.addLog("File saved!");
-				}
-
-				ImGui::EndMenu();
-			}
-			EndMenuBar();
-		}
-
-		End();*/
-
-		// regiszterek blokkjait tároló sáv
-		SetNextWindowPos(ImVec2(0, 0));
-		SetNextWindowSize(ImVec2(x * 0.25, y));
-
-		Begin("stats", nullptr, flags);
-		/*BeginChild("##",
-			ImVec2(0, 0),
-			false,
-			ImGuiWindowFlags_AlwaysVerticalScrollbar);
-		EndChild();*/
-		Text("Regiszterek: ");
-		Separator();
+		
 		// regiszterek tartalma
-		for (auto& pair : sys.registers)
-		{
-			const std::string& name = pair.first;
-			Register& val = pair.second;
-			BeginChild(
-				name.c_str(),
-				ImVec2(0, 50),
-				true,
-				ImGuiWindowFlags_NoScrollbar
-			);
-
-			Text(name.c_str());
+		SetNextWindowPos(ImVec2(0, 0));
+		SetNextWindowSize(ImVec2(float(x * 0.25), float(y*0.25)));
+		Begin("Regiszterek", nullptr, ImGuiWindowFlags_HorizontalScrollbar | ImGuiWindowFlags_AlwaysHorizontalScrollbar | ImGuiWindowFlags_NoTitleBar |
+			ImGuiWindowFlags_NoMove |
+			ImGuiWindowFlags_NoResize); {
+			Text("Regiszterek: ");
 			Separator();
+			for (auto& pair : sys.registers)
+			{
+				const std::string& name = pair.first;
+				Register& val = pair.second;
+				ImGui::SameLine();
+				BeginChild(
+					name.c_str(),
+					ImVec2(150, 100),
+					true
+					//,ImGuiWindowFlags_NoScrollbar
+				);
 
-			Text("Ertek: %d", val.getFull());
+				Text(name.c_str());
+				Separator();
+				Text("Ertek: %d", val.getFull());
 
-			EndChild();
-			Spacing();
-		}
+				EndChild();
+				ImGui::SameLine();
+			}
+		} End();
+		
+		
 		Spacing();
 		// verem tartalma
 		Text("Verem: ");
-		Separator(); 
-		BeginChild(
-			"verem_teteje",
-			ImVec2(0, 50),
-			true,
-			ImGuiWindowFlags_NoScrollbar
-		);
-		Text("Verem teteje");
-		EndChild();
-		for (unsigned int i = sys.getStack().size() - 1; 0 < i; i--)
-		{
-			
-			string name = to_string(i) + ". hely";
-			BeginChild(
-				name.c_str(),
-				ImVec2(0, 50),
-				true,
-				ImGuiWindowFlags_NoScrollbar
-			);
-
-			Text(name.c_str());
+		Separator();
+		SetNextWindowPos(ImVec2(0, float(y*0.25)));
+		SetNextWindowSize(ImVec2(float(x * 0.25), float(y*0.25)));
+		Begin("Verem", nullptr, ImGuiWindowFlags_HorizontalScrollbar | ImGuiWindowFlags_AlwaysHorizontalScrollbar | ImGuiWindowFlags_NoTitleBar |
+			ImGuiWindowFlags_NoMove | 
+			ImGuiWindowFlags_NoResize); {
+			Text("Verem: ");
 			Separator();
-			Text( "Ertek: %d", sys.pit[i]);
-
+			BeginChild(
+				"verem_teteje",
+				ImVec2(145, 90),
+				true
+				//ImGuiWindowFlags_NoScrollbar
+			);
+			Text("Verem Teteje");
 			EndChild();
-			Spacing();
-		}
-		BeginChild(
-			"verem_alja",
-			ImVec2(0, 50),
-			true,
-			ImGuiWindowFlags_NoScrollbar
-		);
-		Text("Verem Alja");
-		EndChild();
-		Spacing();
-		End();
+			ImGui::SameLine();
+			for (unsigned int i = sys.getStack().size() - 1; 0 < i; i--)
+			{
+
+				string name = to_string(i) + ". hely";
+				BeginChild(
+					name.c_str(),
+					ImVec2(140, 95),
+					true
+					//ImGuiWindowFlags_NoScrollbar
+				);
+				ImGui::SameLine();
+
+				Text(name.c_str());
+				Separator();
+				Text("Ertek: %d", sys.pit[i]);
+
+				EndChild();
+				ImGui::SameLine();
+			}
+
+			BeginChild(
+				"verem_alja",
+				ImVec2(145, 90),
+				true
+				//ImGuiWindowFlags_NoScrollbar
+			);
+			Text("Verem Alja");
+			EndChild();
+
+		}End();
+
+		// memoriacimek
+		SetNextWindowPos(ImVec2(0, float(y*0.5)));
+		SetNextWindowSize(ImVec2(float(x * 0.25), float(y * 0.25)));
+		Begin("Memoriacimek", nullptr, ImGuiWindowFlags_HorizontalScrollbar | ImGuiWindowFlags_AlwaysHorizontalScrollbar | ImGuiWindowFlags_NoTitleBar |
+			ImGuiWindowFlags_NoMove |
+			ImGuiWindowFlags_NoResize); {
+			Text("Memoriacimek: ");
+			Separator();
+			
+			for (auto& pair : sys.memory)
+			{
+				const std::string& name = to_string(pair.first);
+				int val = pair.second.getNumerical();
+				ImGui::SameLine();
+				BeginChild(
+					name.c_str(),
+					ImVec2(145, 90),
+					true
+					//,ImGuiWindowFlags_NoScrollbar
+				);
+
+				Text(name.c_str());
+				Separator();
+				Text("Ertek: %d", val);
+
+				EndChild();
+				ImGui::SameLine();
+			}
+		} End();
 
 
-		SetNextWindowPos(ImVec2(x * 0.25, 0));
-		SetNextWindowSize(ImVec2(x * 0.75, y * 0.7));
+		// felhasznalo altalt definialt valtozok
+		SetNextWindowPos(ImVec2(0, float(y * 0.75)));
+		SetNextWindowSize(ImVec2(float(x * 0.25), float(y * 0.25)));
+		Begin("Valtozok", nullptr, ImGuiWindowFlags_HorizontalScrollbar | ImGuiWindowFlags_AlwaysHorizontalScrollbar | ImGuiWindowFlags_NoTitleBar |
+			ImGuiWindowFlags_NoMove |
+			ImGuiWindowFlags_NoResize); {
+			Text("Valtozok: ");
+			Separator();
+			
+			for (auto& pair : sys.variables)
+			{
+				const std::string& name = pair.first;
+				int val = pair.second.getNumerical();
+				ImGui::SameLine();
+				BeginChild(
+					name.c_str(),
+					ImVec2(145, 90),
+					true
+					//,ImGuiWindowFlags_NoScrollbar
+				);
+
+				Text(name.c_str());
+				Separator();
+				Text("Ertek: %d", val);
+
+				EndChild();
+				ImGui::SameLine();
+			}
+		} End();
+		
+
+
+
+
+
+
+
+
+
+		SetNextWindowPos(ImVec2(float(x * 0.25), 0));
+		SetNextWindowSize(ImVec2(float(x * 0.75), float(y * 0.7)));
 		Begin("Editor", nullptr, flags + ImGuiWindowFlags_NoScrollbar + ImGuiWindowFlags_NoScrollWithMouse);
 
 		InputTextMultiline("##", &kod, ImVec2(x * 0.72, y * 0.575));
@@ -228,15 +280,46 @@ int main() {
 			kod = "";
 			sys = cpu();
 		}
+		ImGui::SameLine();
 		if (Button("Kod forditas"))
 		{
+			lineProcessor.processAllLines(kod, sys);
 			compiler.compile(kod, sys);
 		}
+		Spacing();
+		Text("A program soronkenti forditasa a 'Main'-tol:");
+		ImGui::SameLine();
+		if (Button("Kovetkezo sor"))
+		{
+			if (!processing)
+			{
+				 lines = lineProcessor.formLinesVector(kod);
+				lineProcessor.findSegments(lines);
+				lineProcessor.setCurrentLine(lineProcessor.getMainSegmentLine());
+				lineProcessor.declareData(lines, sys);
+				if (lineProcessor.getCurrentLine() == -1) {
+					lineProcessor.addLog("Nincs main szegmens a kodban, nem lehet elinditani a programot!");
+				
+				}
+				processing = true;
+			}
+			lineProcessor.nextLine();
+			lineProcessor.processSingleLine(lines[lineProcessor.getCurrentLine()], sys);
+			
+		}
+		ImGui::SameLine();
+		if (Button("Forditas ujra"))
+		{
+			lines = vector<string>();
+			processing = false;
+			lineProcessor.clearLog();
+			lineProcessor.addLog("A program ujrainditva, a regiszterek, verem, memoriacimek es valtozok alapertelmezett erteket kaptak.");
+		}
 		End();
+		
 
-
-		SetNextWindowPos(ImVec2(x * 0.25, y * 0.7));
-		SetNextWindowSize(ImVec2(x * 0.75, y * 0.3));
+		SetNextWindowPos(ImVec2(float(x * 0.25), float(y * 0.7)));
+		SetNextWindowSize(ImVec2(float(x * 0.75), float(y * 0.3)));
 		Begin("Uzenetek", nullptr, flags);
 		BeginChild("Scroll Bar",
 			ImVec2(0, 0),
@@ -262,7 +345,7 @@ int main() {
 
 		//felette osszerakta az ui-t, end befejezi a "rajzolast", render backbufferbe rakja,
 		//swapbuffers kicsereli a frontbuffert a backbufferrel
-		//több "render" van a program eleresi koreben, scope nelkul "ambiguous"
+		
 
 		Render();
 		ImGui_ImplOpenGL3_RenderDrawData(GetDrawData());

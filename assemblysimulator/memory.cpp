@@ -1,6 +1,6 @@
 #include "string.h"
-#include "memory.h"
-
+#include "register.h"
+#include <cstdint>
 
 
     //Ellenorzesre var 

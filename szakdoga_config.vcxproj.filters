@@ -69,6 +69,9 @@
     <ClCompile Include="$(ProjectDir)\assemblysimulator\stack.cpp">
       <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
+    <ClCompile Include="ram.cpp">
+      <Filter>Source Files\assemblysimulator</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Register.h">
@@ -113,10 +116,13 @@
     <ClInclude Include="$(ProjectDir)\imgui\imstb_truetype.h">
       <Filter>Header Files\assemblysimulator</Filter>
     </ClInclude>
-    <ClInclude Include="$(ProjectDir)\assemblysimulator\memory.h">
+    <ClInclude Include="assemblysimulator\register.h">
       <Filter>Header Files\assemblysimulator</Filter>
     </ClInclude>
     <ClInclude Include="$(ProjectDir)\assemblysimulator\stack.h">
+      <Filter>Header Files\assemblysimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="ram.h">
       <Filter>Header Files\assemblysimulator</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,4 +1,4 @@
-	#pragma once
+#pragma once
 #include "regex"
 #include "string.h"
 #include <cpu.h>
@@ -19,13 +19,11 @@ protected:
 	//[2]: 2 argumentumos utasítások, pl "mov eax, 5", "add ebx, ecx", stb
 	//[3]: ".név" formatumu szegmensek
 	//[4]: "név:" formatumu szegmensek
-	//[5]: 1 argumentumos utasítások, amik memóriacímeket használnak, pl "mov eax, [ebx+4*ecx]", "add [eax], ebx", stb
-	//[6]: 2 argumentumos utasítások, amik memóriacímeket használnak, pl "mov [eax], ebx", "add [ebx+4*ecx], edx", stb
 	vector<regex> commandPatterns;
 	
 	vector<regex> memoryPatterns;
 	vector<string> logs;
-	map<string, int > data;
+	
 	map<string, int> segments;
 	int currentLine;
 public:
@@ -77,8 +75,9 @@ public:
 	Index elemei:
 	*/
 	vector<string> lineToVector(string line);
-
-	bool canStoI(string str);
+	int getMainSegmentLine();
+	int getCurrentLine();
+	static bool canStoI(string str);
 
 	vector<string> getLogs();
 	void clearLog();
@@ -91,6 +90,13 @@ public:
 	int BinaryToI(int binary);
 	vector<string> formLinesVector(string code);
 	void findSegments(vector<string> lines);
+	static int toAddress(string str, cpu cpu3);
+
+	void declareData(vector<string> lines, cpu sys);
+	void nextLine();
+	void setCurrentLine(int line);
+	string nextSegment(string name);
+	string removeBrackets(string str);
 };
 
 

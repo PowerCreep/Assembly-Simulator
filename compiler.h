@@ -673,7 +673,7 @@ void Compiler::singleLineCompile(string sor, cpu& cpu, size_t& lineIndex) {
 						addLog("A(z) " + LowerCase(result.str(2)) + " regiszter erteke megszorzodott a(z) " + LowerCase(LowerCase(result.str(3))) + " regiszter ertekevel."); continue;
 					}
 					int num = stoi(LowerCase(LowerCase(result.str(3))));
-					cpu.imul(LowerCase(result.str(2)), num);
+					
 					addLog("A(z) " + LowerCase(result.str(2)) + " regiszter erteke megszorzodott a(z) " + to_string(num) + " ertekkel."); continue;
 				}
 				catch (const std::exception&) {
