@@ -1013,13 +1013,17 @@ int LineProcessor::toAddress(string str, cpu cpu3) {
 	return -1;
 }
 void LineProcessor::declareData(vector<string> lines, cpu sys) {
-	regex dataPattern = regex("^$");
+	regex dataPattern = regex("^\\s*([a-zA-Z0-9]+)\\s+(dw||db||dd||dq||dt)\\s+[0-9]+$");
 	smatch temp = smatch();
 	if (!this->segments.empty() && segmentExists("data"))
 	{
 		for (size_t i = this->segments["data"]; i < this->segments[nextSegment("data")]; i++)
 		{
-			
+			regex_match(lines[i], temp, dataPattern);
+			if (!temp.empty())
+			{
+				sys.defineVariable(temp[1], stoi(temp[3]));
+			}
 		}
 	}
 }

@@ -35,9 +35,23 @@ using namespace std;
         this->registers.insert(pair<string,Register>("esi", esi));
         this->registers.insert(pair<string,Register>("edi", edi));
         this->pit = stack();
-		this->memory = map<int, Ram>();
+
 		this->variables = map<string, Ram>();
-		this->getRamTrap = Ram(-1);
+        this->memory = {
+            {0, Ram(0)},          
+            {256, Ram(0)},        
+            {512, Ram(0)},         
+            {1024, Ram(0)},      
+            {2048, Ram(0)},      
+            {4096, Ram(0)},        
+            {8192, Ram(0)},      
+            {16384, Ram(0)},   
+            {32768, Ram(0)},    
+            {65536, Ram(0)},      
+            {1048576, Ram(0)},  
+            {4194304, Ram(0)},     
+            {8388608, Ram(0)}
+        };
     }
    
     vector<int32_t> cpu::getStack() {
@@ -431,7 +445,7 @@ using namespace std;
 	    return this->variables.find(name) != this->variables.end();
     }
     void cpu::defineVariable(string name, int32_t value) {
-		this->variables.insert(pair<string, Ram>(name, value));
+		this->variables.insert(pair<string, Ram>(name, Ram(value)));
     
     }
     void cpu::defineMemory(int address, int32_t value) {

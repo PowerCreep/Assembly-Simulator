@@ -37,7 +37,7 @@ using namespace std;
 LineProcessor lineProcessor = LineProcessor();
 
 cpu sys = cpu();
-Compiler compiler = Compiler();
+//Compiler compiler = Compiler();
 string kod = "";
 bool processing = false;
 vector<string>lines = vector<string>();
@@ -275,8 +275,8 @@ int main() {
 
 		InputTextMultiline("##", &kod, ImVec2(x * 0.72, y * 0.575));
 		if (Button("Ures lap")) {
-			compiler.clearLog();
-			compiler.addLog("Uj ures lap!");
+			lineProcessor.clearLog();
+			lineProcessor.addLog("Uj ures lap!");
 			kod = "";
 			sys = cpu();
 		}
@@ -284,7 +284,7 @@ int main() {
 		if (Button("Kod forditas"))
 		{
 			lineProcessor.processAllLines(kod, sys);
-			compiler.compile(kod, sys);
+			//compiler.compile(kod, sys);
 		}
 		Spacing();
 		Text("A program soronkenti forditasa a 'Main'-tol:");
@@ -303,8 +303,11 @@ int main() {
 				}
 				processing = true;
 			}
-			lineProcessor.nextLine();
-			lineProcessor.processSingleLine(lines[lineProcessor.getCurrentLine()], sys);
+			if (lineProcessor.getCurrentLine() < lines.size() && lineProcessor.getCurrentLine() != -1)
+			{
+				lineProcessor.nextLine();
+				lineProcessor.processSingleLine(lines[lineProcessor.getCurrentLine()], sys);
+			}
 			
 		}
 		ImGui::SameLine();
@@ -325,10 +328,10 @@ int main() {
 			ImVec2(0, 0),
 			false,
 			ImGuiWindowFlags_AlwaysVerticalScrollbar);
-		for (int i = 0; i < compiler.getLog().size(); i++)
+		for (int i = 0; i < lineProcessor.getLogs().size(); i++)
 		{
 
-			TextWrapped(compiler.getLog()[i].c_str());
+			TextWrapped(lineProcessor.getLogs()[i].c_str());
 
 			Spacing();
 		}
