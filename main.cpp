@@ -293,7 +293,7 @@ int main() {
 		{
 			if (!processing)
 			{
-				 lines = lineProcessor.formLinesVector(kod);
+				lines = lineProcessor.formLinesVector(kod);
 				lineProcessor.findSegments(lines);
 				lineProcessor.setCurrentLine(lineProcessor.getMainSegmentLine());
 				lineProcessor.declareData(lines, sys);

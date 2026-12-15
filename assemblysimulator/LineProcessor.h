@@ -20,8 +20,7 @@ protected:
 	//[3]: ".név" formatumu szegmensek
 	//[4]: "név:" formatumu szegmensek
 	vector<regex> commandPatterns;
-	
-	vector<regex> memoryPatterns;
+
 	vector<string> logs;
 	
 	map<string, int> segments;
@@ -65,38 +64,43 @@ public:
 	*/
 	bool callUtilCommands(vector<string> command, cpu& cpu);
 
-	
-	
-	
-	
-	
-	
-	/*Feldolgozza a kapott sort, visszaadja string vektorban az elemeit
-	Index elemei:
-	*/
-	vector<string> lineToVector(string line);
-	int getMainSegmentLine();
-	int getCurrentLine();
-	static bool canStoI(string str);
-
 	vector<string> getLogs();
 	void clearLog();
 	void addLog(string log);
-
+	int getCurrentLine();
+	void nextLine();
+	void setCurrentLine(int line);
+	static bool canStoI(string str);
+	string removeBrackets(string str);
 	string toLowerCase(string str);
+	void findSegments(vector<string> lines);
+	int getMainSegmentLine();
+	string nextSegment(string name);
+
+
+	/*Feldolgozza a kapott sort, visszaadja string vektorban az elemeit
+	Index elemei:
+	*/
+	vector<string> lineToCommand(string line);
+	
+	
+
+
+	
+
+	
 
 	pair<int, string> ItoBinary(int num);
 	int BinaryToI(string binary);
 	int BinaryToI(int binary);
 	vector<string> formLinesVector(string code);
-	void findSegments(vector<string> lines);
+	
 	static int toAddress(string str, cpu cpu3);
 
 	void declareData(vector<string> lines, cpu sys);
-	void nextLine();
-	void setCurrentLine(int line);
-	string nextSegment(string name);
-	string removeBrackets(string str);
+
+	
+	
 };
 
 

@@ -8,10 +8,6 @@ protected:
 	int numerical;
 	
 	
-	//VRAM implemenetaciohoz kell
-	//int size;
-	//Ram& next;
-	
 public:
 	friend class cpu;
 	friend class LineInterpreter;

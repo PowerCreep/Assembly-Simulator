@@ -33,13 +33,6 @@ LineProcessor::LineProcessor() {
 
 
 	//memory address structures/types
-	// //this->memoryPatterns = vector<regex>();
-	//this->memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([0-9]+)[\\s]*\\][\\s]*$"));
-	//this->memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([a-zA-Z]+)[\\s]*\\][\\s]*$"));
-	//this->memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([a-zA-Z]+)[\\s]*\\][\\s]*$"));
-	//this->memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([0-9]+)[\\s]*\\][\\s]*$"));
-	//this->memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([0-9]+)[\\s]*\\][\\s]*$"));
-	
 	
 	//ezek a komplikaltabb memoriacimek regexei
 	//this->memoryPatterns.push_back(regex("^[\\s]*\[[\\s]*([a-zA-Z]+)[\\s]*\+[\\s]*\(([a-zA-Z]+)[\\s]*\*[\\s]*([0-9]+)[\\s]*\)[\\s]*\][\\s]*$"));
@@ -53,18 +46,16 @@ LineProcessor::LineProcessor() {
 
 
 vector<string> LineProcessor::formLinesVector(string code) {
-	string temp = "";
-	temp = code;
 	vector<string> ret = vector<string>();
-	string sor;
+	string line;
 	size_t pos = 0;
-	while ((pos = temp.find("\n")) != string::npos) {
-		sor = temp.substr(0, pos);
-		ret.push_back(sor);
-		temp.erase(0, pos + 1);
+	while ((pos = code.find("\n")) != string::npos) {
+		line = code.substr(0, pos);
+		ret.push_back(line);
+		code.erase(0, pos + 1);
 	}
 	//utolso sor
-	ret.push_back(temp);
+	ret.push_back(code);
 
 	return ret;
 }
@@ -72,21 +63,32 @@ void LineProcessor::processAllLines(string code, cpu& cpu) {
 	vector<string> lines = formLinesVector(code);
 	findSegments(lines);
 	declareData(lines, cpu);
-	if (!segmentExists("main")){
+	if (segmentExists("main")){
 		addLog("Nincs main szegmens a kodban, nem lehet elinditani a programot!");
-		return;}
-	for (size_t i = this->segments["main"]; i < lines.size(); i++)
+		return;
+	}
+	if (segmentExists("main") && nextSegment("main") != "")
 	{
-		processSingleLine(lines[i], cpu);
+		for (size_t i = this->segments["main"]; i < this->segments[nextSegment("main")]; i++)
+		{
+			processSingleLine(lines[i], cpu);
+		}
+	}
+	else if (segmentExists("main"))
+	{
+		for (size_t i = this->segments["main"]; i < lines.size(); i++)
+		{
+			processSingleLine(lines[i], cpu);
+		}
 	}
 }
 
 void LineProcessor::processSingleLine(string line, cpu& cpu1) {
-	vector<string> command = lineToVector(line);
+	vector<string> command = lineToCommand(line);
 	//meghivja a fuggvenyeket amik parancsokat keresnek es hivnak.
 	//a fuggvenyek szetszedik a ~300-500 sor if/else-et.
 	//UI: 870 - 316 = 554 sor volt az if/else
-	if (command[1] == "skip")
+	if (command[0] == "label" || command[0] == "segment")
 	{
 		return;
 	}
@@ -100,7 +102,7 @@ int LineProcessor::getCurrentLine() {
 	return this->currentLine;
 }
 int LineProcessor::getMainSegmentLine() {
-	if (this->segments.find("main") != this->segments.end())
+	if (segmentExists("main"))
 	{
 		return this->segments["main"];
 	}
@@ -110,39 +112,44 @@ int LineProcessor::getMainSegmentLine() {
 LOWERCASE-re konvertalja a kapott sort, regex_matchel megkeresi a paracsot majd vektorban visszaadja.
 A [0] mindig a parancs neve.
 */
-vector<string> LineProcessor::lineToVector(string line) {
+vector<string> LineProcessor::lineToCommand(string line) {
 	line = toLowerCase(line);
+	smatch result = smatch();
+	vector<string> ret = vector<string>();
 	for (size_t i = 0; i < this->commandPatterns.size(); i++)
 	{
-		smatch result = smatch();
+		
 		regex_match(line, result, this->commandPatterns[i]);
 		if (result.empty())
 		{
 			continue;
-			addLog("Nem talahato ilyen parancs (Biztos helyes a szintaxis?): " + line);
 		}
 
-		vector<string> ret = vector<string>();
+		ret = vector<string>();
 		//minden masik parancs eseten a ret(0) a parancs neve,
 		//ennel a kettonel az egyszeruseg kedveert csak skip lesz, de benne lesz a teljes parancs utana
-		if (result.str(0) == ".")
+		if (result.str(1) == ".")
 		{
-			ret.push_back("skip");
 			ret.push_back("segment");
+			ret.push_back(result.str(2));
 			return ret;
 		}
-		if (result.str(1) == ":")
+		if (result.str(2) == ":")
 		{
-			ret.push_back("skip");
 			ret.push_back("label");
+			ret.push_back(result.str(1));
 			return ret;
 		}
 		for (size_t i = 1; i < result.size(); i++)
 		{
 			ret.push_back(result.str(i));
 		}
-		return ret;
 	}
+	if (result.empty())
+	{
+		addLog("Nem felismerheto ilyen parancs (Biztos helyes a szintaxis?): " + line);
+	}
+	return ret;
 }
 void LineProcessor::clearLog() {
 	this->logs = vector<string>();
@@ -156,8 +163,7 @@ vector<string> LineProcessor::getLogs() {
 
 string LineProcessor::toLowerCase(string str) {
 	string temp = str;
-	transform(temp.begin(), temp.end(), temp.begin(),
-		[](unsigned char c) { return tolower(c); });
+	transform(temp.begin(), temp.end(), temp.begin(), [](unsigned char c) { return tolower(c); });
 	return temp;
 }
 bool LineProcessor::segmentExists(string name) {
@@ -573,8 +579,9 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		addLog("A jmp parancs csak letezo szegmensekre tud ugrani: " + command[1]);
 		return false;
 	}
-	addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
+	
 	if (command[0] == "jno") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 		if (segmentExists(command[1]))
 		{
 			if (cpu2.jno(this->currentLine, command[1], this->segments))
@@ -588,6 +595,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		return false;
 	}
 	if (command[0] == "jo") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 		if (segmentExists(command[1]))
 		{
 			if (cpu2.jo(this->currentLine, command[1], this->segments))
@@ -601,7 +609,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		return false;
 	}
 	if (command[0] == "jnp") {
-		
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 			if (segmentExists(command[1]))
 			{
 				if (cpu2.jnp(this->currentLine, command[1], this->segments))
@@ -616,6 +624,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		
 	}
 	if (command[0] == "jp") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 			if (segmentExists(command[1]))
 			{
 				if (cpu2.jp(this->currentLine, command[1], this->segments))
@@ -629,6 +638,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 			return false;
 	}
 	if (command[0] == "jns") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 			if (segmentExists(command[1]))
 			{
 				if (cpu2.jns(this->currentLine, command[1], this->segments))
@@ -642,6 +652,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 			return false;
 	}
 	if (command[0] == "js") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 		if (segmentExists(command[1]))
 		{
 			if (cpu2.js(this->currentLine, command[1], this->segments))
@@ -655,6 +666,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		return false;
 	}
 	if (command[0] == "jnc") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 		if (segmentExists(command[1]))
 		{
 			if (cpu2.jnc(this->currentLine, command[1], this->segments))
@@ -668,6 +680,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		return false;
 	}
 	if (command[0] == "jc") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 		if (segmentExists(command[1]))
 		{
 			if (cpu2.jc(this->currentLine, command[1], this->segments))
@@ -681,6 +694,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		return false;
 	}
 	if (command[0] == "jnz") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 		if (segmentExists(command[1]))
 		{
 			if (cpu2.jnz(this->currentLine, command[1], this->segments))
@@ -694,6 +708,7 @@ bool LineProcessor::callProgramCommands(vector<string> command, cpu& cpu2) {
 		return false;
 	}
 	if (command[0] == "jz") {
+		addLog("Vigyazat! Felteteles ugras parancsok hasznalata elott gyozodj meg rola, hogy a flagek helyesen be vannak allitva (pl. CMP)!");
 		if (segmentExists(command[1]))
 		{
 			if (cpu2.jz(this->currentLine, command[1], this->segments))
@@ -913,7 +928,7 @@ bool LineProcessor::canStoI(string str) {
 void LineProcessor::findSegments(vector<string> lines) {
 	for (size_t i = 0; i < lines.size(); i++)
 	{
-		vector<string> temp = lineToVector(lines[i]);
+		vector<string> temp = lineToCommand(lines[i]);
 		if (temp[1] == "label" || temp[1] == "segment")
 		{
 			this->segments[temp[2]] == i;
@@ -923,7 +938,6 @@ void LineProcessor::findSegments(vector<string> lines) {
 
 LineProcessor::~LineProcessor() {
 	this->commandPatterns.clear();
-	this->memoryPatterns.clear();
 	this->logs.clear();
 	this->segments.clear();
 }
@@ -979,6 +993,7 @@ int LineProcessor::toAddress(string str, cpu cpu3) {
 	memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([a-zA-Z]+)[\\s]*\\][\\s]*$"));
 	memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([0-9]+)[\\s]*\\][\\s]*$"));
 	memoryPatterns.push_back(regex("^[\\s]*\\[[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([a-zA-Z]+)[\\s]*\\+[\\s]*([0-9]+)[\\s]*\\][\\s]*$"));
+	
 	
 	regex_match(str, result, memoryPatterns[0]);
 	
@@ -1036,19 +1051,20 @@ void LineProcessor::setCurrentLine(int line) {
 string LineProcessor::nextSegment(string name) {
 	int min = INT_MAX;
 	string nextName = "";
-	//val = 11
-	//ret = 10
-	for (auto const& [name, val] : this->segments) {
-		if (this->segments[name] < val && val < min)
-		{
-			nextName = name;
+	if (segmentExists(name))
+	{
+		for (auto const& [name, val] : this->segments) {
+			if (this->segments[name] < val && val < min)
+			{
+				nextName = name;
+			}
 		}
 	}
 	return nextName;
 }
-string removeBrackets(string str) {
+string LineProcessor::removeBrackets(string str) {
 	smatch result = smatch();
-	regex pattern = regex("^[\s]*\[[\s]*([a-zA-Z||0-9]+)[\s]*\][\s]*$");
+	regex pattern = regex("^[\\s]*\\[[\\s]*([a-zA-Z||0-9]+)[\\s]*\\][\\s]*$");
 	regex_match(str, result, pattern);
 	if (!result.empty())
 	{
