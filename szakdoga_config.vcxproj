@@ -228,7 +228,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="$(ProjectDir)\assemblysimulator\cpu.cpp" />
-    <ClCompile Include="$(ProjectDir)\assemblysimulator\memory.cpp" />
+    <ClCompile Include="$(ProjectDir)\assemblysimulator\Register.cpp" />
     <ClCompile Include="$(ProjectDir)\assemblysimulator\stack.cpp" />
     <ClCompile Include="$(ProjectDir)\imgui\imgui.cpp" />
     <ClCompile Include="$(ProjectDir)\imgui\imgui_demo.cpp" />
@@ -269,7 +269,6 @@
     <ClInclude Include="$(ProjectDir)\compiler.h" />
     <ClInclude Include="$(ProjectDir)\assemblysimulator\LineProcessor.h" />
     <ClInclude Include="$(ProjectDir)\assemblysimulator\Ram.h" />
-    <ClInclude Include="$(ProjectDir)\assemblysimulator\Register.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="$(ProjectDir)\git-commands.sh" />

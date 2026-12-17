@@ -39,18 +39,18 @@ using namespace std;
 		this->variables = map<string, Ram>();
         this->memory = {
             {0, Ram(0)},          
-            {256, Ram(0)},        
-            {512, Ram(0)},         
-            {1024, Ram(0)},      
-            {2048, Ram(0)},      
-            {4096, Ram(0)},        
-            {8192, Ram(0)},      
-            {16384, Ram(0)},   
-            {32768, Ram(0)},    
-            {65536, Ram(0)},      
-            {1048576, Ram(0)},  
-            {4194304, Ram(0)},     
-            {8388608, Ram(0)}
+            {32, Ram(0)},        
+            {64, Ram(0)},         
+            {96, Ram(0)},      
+            {128, Ram(0)},      
+            {160, Ram(0)},        
+            {192, Ram(0)},      
+            {224, Ram(0)},
+            {256, Ram(0)},
+            {288, Ram(0)},
+            {320, Ram(0)},
+            {352, Ram(0)},
+            {384, Ram(0)}
         };
     }
    
@@ -88,16 +88,7 @@ using namespace std;
 		this->zero = false;
 		this->parity = false;
     }
-    void cpu::add(int& first, int& second) {
-        if (first + second > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            first = (first - INT32_MAX) + second;
-            return;
-        }
-		first += second;
-	}
+   
 
     void cpu::mov(string dest,string source) {
         this->registers[dest] = this->registers[source];
@@ -135,80 +126,29 @@ using namespace std;
         setflags(first < src, (first < 0 && (first - src) > 0 || (first > 0 && (first - src) < 0)), first - src < -128 || first - src > 127, first - src == 0, (first - src) % 2 == 0);
         this->registers[target].full -= src;
     }
-	//igazat ad vissza, ha letezik a megadott nevu regiszter
-    //megszorozza az elso paramtereben kapott regisztert a masodik parameteres szamertekkel, carry es overflow flageket rak
-    void cpu::mul(string target, int32_t val) {
-		int first = abs(this->registers[target].full);
-		int src = abs(val);
-        setflags(first * src > INT32_MAX, this->sign, first*src > INT32_MAX, this->zero, this->parity);
-        this->registers[target].full = first * src;
-    }
-    //megszorozza az elso paramtereben kapott regisztert a masodik parameteres regiszterrel, carry es overflow flageket rak
-    void cpu::mul(string target, string src) {
-        //int first = abs(this->registers[target].full);
-        //int src = abs(this->registers[src].full);
-
-        //setflags(first * src > INT32_MAX, this->sign, first * src > INT32_MAX, this->zero, this->parity);
-        //this->registers[target].full = first * src;
-        //this->registers[target].full = abs(this->registers[target].full) *abs(this->registers[src].full);
-    }
-    //megszorozza az eax regisztert a parameterben kapott regiszter ertekevel, carry es overflow flageket rak
     void cpu::mul(string src) {
-		
-        if (registers["eax"].getFull() * registers[src].getFull() > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            registers["eax"].full = INT32_MAX;
-            registers["edx"].full = (registers["eax"].getFull() * registers[src].getFull()) - INT32_MAX;
-            return;
-        }
         this->registers["eax"].full = abs(this->registers[src].full) * abs(this->registers["eax"].full);
+        setflags(abs(this->registers[src].full) * abs(this->registers["eax"].full) > INT32_MAX, this->sign, abs(this->registers[src].full) * abs(this->registers["eax"].full) > INT32_MAX, this->zero, this->parity);
     }
     //negalja a paramterben kapott regiszter erteket,
     void cpu::neg(string target) {
-        if (registers[target].getFull() == 0)
-        {
-            this->carry = 0;
-            this->overflow = 0;
-            this->sign = 0;
-            this->parity = 0;
-            this->zero = 0;
-        }
-        this->carry = 1;
-        this->overflow = 1;
-        this->sign = 1;
-        this->parity = 1;
-        this->zero = 1;
-        registers[target].full *= -1;
+        int temp = 0 - registers[target].getFull();
+        registers[target].setFull(temp);
+        setflags(temp != 0,this->sign, this->overflow, this->zero, this->parity);
     }
     //1-el csokkenti a paramterben kapott regiszter erteket
     void cpu::dec(string target) {
-        sub(target, 1);
+        int temp = registers[target].getFull() - 1;
+        registers[target].setFull(temp);
+        setflags(this->carry, temp == -temp, temp == -temp, temp == 0, temp % 2 == 0);
     }
     //1-el noveli a paramterben kapott regiszter erteket
     void cpu::inc(string target) {
-        add(target, 1);
+        int temp = registers[target].getFull() + 1;
+        registers[target].setFull(temp);
+        setflags(this->carry, temp == -temp, temp == -temp, temp == 0, temp % 2 == 0);
     }
-    void cpu::mul(int first) {
-        if (registers["eax"].getFull() * first > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            registers["eax"].full = INT32_MAX;
-            registers["edx"].full = (registers["eax"].getFull() * first) - INT32_MAX;
-            return;
-        }
-        this->registers["eax"].full = abs(first) * abs(this->registers["eax"].full);
-    }
-    void cpu::div(int first) {
-        if (this->registers["edx"].full != 0)
-        {
-            return;
-        }
-        this->registers["edx"].full = abs(this->registers["eax"].full) % abs(first);
-        this->registers["eax"].full = abs(this->registers["eax"].full) / abs(first);
-    }
+  
 
     void cpu::div(string target) {
         if (this->registers["edx"].full != 0)
@@ -217,6 +157,7 @@ using namespace std;
         }
         this->registers["edx"].full = abs(this->registers["eax"].full) % abs(this->registers[target].full);
         this->registers["eax"].full = abs(this->registers["eax"].full)/abs(this->registers[target].full);
+        
     }
     void cpu::idiv(string target) {
         if (this->registers["edx"].full != 0)
@@ -228,94 +169,33 @@ using namespace std;
     }
     void cpu::imul(string target, string src) {
         this->registers[target].full *= this->registers[src].full;
+        setflags(this->registers[target].full * this->registers[src].full > INT32_MAX, this->sign, this->registers[target].full * this->registers[src].full > INT32_MAX, this->zero, this->parity);
+    }
+    void cpu::imul(string target, int val){
+        this->registers[target].full *= val;
+        setflags(this->registers[target].full * val > INT32_MAX, this->sign, this->registers[target].full * val > INT32_MAX, this->zero, this->parity);
     }
     
     void cpu::imul(string target, string src, int32_t val) {
-        if (val * this->registers[src].getFull() > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            registers[target].full = INT32_MAX;
-            registers["edx"].full = (registers[src].getFull() * val) - INT32_MAX;
-            return;
-        }
-        this->registers[target].full = abs(this->registers[target].getFull()) * abs(val);
+        this->registers[target].full =this->registers[target].getFull() * val;
+        setflags(this->registers[target].getFull() * val > INT32_MAX, this->sign, this->registers[target].getFull() * val > INT32_MAX, this->zero, this->parity);
     }
     void cpu::imul(string src) {
         this->registers[src].full *= this->registers["eax"].full;
+        setflags(this->registers[src].full * this->registers["eax"].full > INT32_MAX, this->sign, this->registers[src].full * this->registers["eax"].full > INT32_MAX, this->zero, this->parity);
     }
-    void cpu::sub(int& first, int& second) {
-        if (first - second > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            first = (first + INT32_MAX) - second;
-            return;
-        }
-    }
-    void cpu::inc(int& target) {
-        if (target + 1 > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            target = (target - INT32_MAX) + 1;
-			return;
-        }
-        target++;
-    }
-    void cpu::dec(int& target) {
-        if (target - 1 > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            target = (target + INT32_MAX) - 1;
-            return;
-        }
-    }
-    void cpu::neg(int& target) {
-        if (target == 0)
-        {
-            this->carry = 0;
-            this->overflow = 0;
-            this->sign = 0;
-            this->parity = 0;
-            this->zero = 0;
-        }
-        this->carry = 1;
-        this->overflow = 1;
-        this->sign = 1;
-        this->parity = 1;
-        this->zero = 1;
-        target *= -1;
-    }
+    
 
 
-    bool cpu::push(string target) {
-        try
-        {
-            this->pit.data.push_back(this->registers[target].full);
-            return true;
-        }
-        catch (const std::exception&)
-        {
-            return false;
-        }
-		
+    void cpu::push(string target) {
+        this->pit.data.push_back(this->registers[target].full);
+        this->registers[target].setFull(0);
     }
-    bool cpu::push(int target) {
-        try
-        {
+    void cpu::push(int target) {
             this->pit.data.push_back(target);
-        }
-        catch (const std::exception&)
-        {
-            return false;
-        }
-        
-
     }
     bool cpu::pop(string target) {
-        if (!this->pit.data.empty())
+        if (!this->pit.data.empty() || this->pit.data.size() != 1)
         {
             this->registers[target].full = this->pit.data.back();
             return true;
@@ -326,7 +206,7 @@ using namespace std;
     bool cpu::call(int& index, string target, map<string,int> segments) {
         if (segments[target] != 0)
         {
-			//this->pit.data.push_back(index);
+			this->pit.data.push_back(index);
             index = segments[target];
             return true;
         }
@@ -462,45 +342,28 @@ using namespace std;
 
 
     void cpu::imul(string targetReg, Ram& srcMem, int32_t val) {
-        if (val * srcMem > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            registers[targetReg].full = INT32_MAX;
-            registers["edx"].full = (registers[targetReg].getFull() * srcMem) - INT32_MAX;
-            return;
-        }
-        this->registers[targetReg].full = abs(srcMem) * abs(val);
+        this->registers[targetReg].full = srcMem * val;
+        setflags(srcMem * val > INT32_MAX, this->sign, srcMem * val > INT32_MAX, this->zero, this->parity);
     }
     void cpu::imul(string targetReg, Ram& srcMem) {
-        if (registers[targetReg].getFull() * srcMem > INT32_MAX)
-        {
-            this->overflow = true;
-            this->carry = true;
-            registers[targetReg].full = INT32_MAX;
-            registers["edx"].full = (registers[targetReg].getFull() * srcMem) - INT32_MAX;
-            return;
-        }
-        this->registers[targetReg].full = abs(srcMem) * abs(this->registers[targetReg].full);
+        this->registers[targetReg].full = srcMem * this->registers[targetReg].full;
+        setflags(srcMem * this->registers["eax"].full > INT32_MAX, this->sign, srcMem * this->registers["eax"].full > INT32_MAX, this->zero, this->parity);
     }
     void cpu::imul(Ram srcMem) {
         if (registerExists("eax"))
         {
-            if (registers["eax"].getFull() * srcMem > INT32_MAX)
-            {
-                this->overflow = true;
-                this->carry = true;
-                registers["eax"].full = INT32_MAX;
-                registers["edx"].full = (registers["eax"].getFull() * srcMem) - INT32_MAX;
-                return;
-            }
-            this->registers["eax"].full = abs(srcMem) * abs(this->registers["eax"].full);
+            this->registers["eax"].full = srcMem *this->registers["eax"].full;
+            setflags(srcMem * this->registers["eax"].full > INT32_MAX, this->sign, srcMem * this->registers["eax"].full > INT32_MAX, this->zero, this->parity);
         }
     }
     bool cpu::pop(Ram& src) {
-		src.setNumerical(this->pit.data.back());
-		this->pit.data.pop_back();
-        return true;
+        if (!this->pit.data.empty() || this->pit.data.size() != 1)
+        {
+            src.setNumerical(this->pit.data.back());
+            this->pit.data.pop_back();
+            return true;
+        }
+        return false;
     }
     void cpu::dec(Ram& target) {
 		target.setNumerical(target.getNumerical() - 1);
@@ -508,13 +371,8 @@ using namespace std;
         
     }
     void cpu::neg(Ram& target) {
-        if (target == 0)
-        {
-            this->carry = 0;
-            return;
-        }
-		this->parity * -1;
 		target.setNumerical(target.getNumerical() * -1);
+        setflags(target != 0, this->sign, this->overflow, this->zero, this->parity);
     }
     void cpu::idiv(Ram& target) {
         if (this->registers["edx"].full != 0)

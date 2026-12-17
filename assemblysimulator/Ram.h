@@ -10,7 +10,7 @@ protected:
 	
 public:
 	friend class cpu;
-	friend class LineInterpreter;
+	friend class LineProcessor;
 
 	Ram();
 	Ram(int);

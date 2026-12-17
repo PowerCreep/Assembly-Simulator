@@ -26,10 +26,10 @@ public:
 
     //Setters
 
-    void setFull(int32_t& newFull);
-    void setLow(int8_t& newLow);
-    void setUpper(int16_t& newUpper);
-    void setHigh(int8_t& newHigh);
+    void setFull(int32_t newFull);
+    void setLow(int8_t newLow);
+    void setUpper(int16_t newUpper);
+    void setHigh(int8_t newHigh);
 
     //Getters
 

@@ -1,3 +1,16 @@
+//LineProcessor elozo verzioja, torlesre fog kerulni tisztitaskor.
+//Jelenleg csak azert letezik, hogy bemutassa az elozo mukodest,
+//
+
+
+
+
+
+
+
+
+/*/
+
 #pragma once
 #include"regex"
 #include "string"
@@ -880,3 +893,4 @@ int Compiler::numOfParams(string line) {
 		}
 		return -1;
 }
+*/

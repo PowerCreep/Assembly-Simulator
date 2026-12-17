@@ -54,11 +54,13 @@ vector<string> LineProcessor::formLinesVector(string code) {
 		ret.push_back(line);
 		code.erase(0, pos + 1);
 	}
-	//utolso sor
-	ret.push_back(code);
-
+	if (!code.empty())
+	{
+		ret.push_back(code);
+	}
 	return ret;
 }
+
 void LineProcessor::processAllLines(string code, cpu& cpu) {
 	vector<string> lines = formLinesVector(code);
 	findSegments(lines);
@@ -384,6 +386,13 @@ bool LineProcessor::callArithmeticCommands(vector<string> command, cpu& cpu2){
 					addLog("A " + command[1] + " regiszter erteke megszorzodott a " + command[2] + " valtozo ertekevel.");
 					return true;
 				}
+			}
+
+			if (cpu2.registerExists(command[1]) && canStoI(command[2]))
+			{
+				cpu2.imul(command[1], stoi(command[2]));
+				addLog("A " + command[1] + " regiszter erteke megszorzodott a " + command[2] + " valtozo ertekevel.");
+				return true;
 			}
 		}
 		if (command.size() == 4)

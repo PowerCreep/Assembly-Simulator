@@ -25,7 +25,6 @@
         map<int, Ram> memory;
         map<string, Ram> variables;
         stack pit;
-        Ram getRamTrap;
     public:
         cpu();
         void mov(string destReg, int32_t val);
@@ -52,8 +51,8 @@
         void cmp(Ram& destMem, string srcReg);
         void cmp(Ram& destMem, int32_t val);
 
-        bool push(int target);
-        bool push(string target);
+        void push(int target);
+        void push(string target);
         void push(Ram& src);
 
         void mul(string srcReg);
@@ -74,51 +73,20 @@
         void neg(string target);
         void neg(Ram& target);
 
-        bool pop(string target);
-		bool pop(Ram& src);
-        
-        
-        
-        
-        
-        
-        
-        
-
-
-
         void imul(string srcReg);
-		void imul(Ram srcMem);
+        void imul(Ram srcMem);
         void imul(string targetReg, string srcReg);
         void imul(string targetReg, Ram& srcMem);
+        void imul(string targetReg, int val);
         void imul(string targetReg, string srcReg, int32_t val);
         void imul(string targetReg, Ram& srcMem, int32_t val);
 
+        bool pop(string target);
+		bool pop(Ram& src);
 
-
-
-        
-
-        bool registerExists(string name);
-        
-
-
-
-        friend class Compiler;
         friend int main();
-        vector<int32_t> getStack();
-		void addRegister(string name);
-       
-
-
-
         
 		void resetFlags();
-        
-
-        
-
-
 
         bool call(int& index, string target, map<string, int> segments);
         bool ret(int& index); 
@@ -137,33 +105,20 @@
 
         Register& getRegister(string name);
 
-       //memoriaval foglalkozo fuggvenyek
-		bool memoryExists(int address);
-        bool variableExists(string name);
-		void defineVariable(string name, int32_t value);
-		void defineMemory(int address, int32_t value);
- 
-		Ram& getRam(string address);
-
-
-
-
-        //ezek egy korabbi verzio tesztelesebol maradtak itt, torlesre varnak
-        void sub(int& first, int& second);
-        void mul(int first);
-        void inc(int& target);
-        void neg(int& target);
-        void dec(int& target);
-        void div(int first);
-        void add(int& first, int& second);
-
-        //ez csak tesztelesbol maradt itt
-        void mul(string target, int32_t val);
-        void mul(string target, string src);
 
 		void setflags(bool carry, bool sign, bool overflow, bool zero, bool parity);
+        
         int getVariableValue(string name);
+        bool memoryExists(int address);
+        bool variableExists(string name);
 		Ram& getRam(int address);
+        Ram& getRam(string address);
+        void defineVariable(string name, int32_t value);
+        void defineMemory(int address, int32_t value);
+
+        bool registerExists(string name);
+        vector<int32_t> getStack();
+        void addRegister(string name);
     };
 
 

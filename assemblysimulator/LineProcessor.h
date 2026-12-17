@@ -36,32 +36,10 @@ public:
 	void processSingleLine(string line, cpu& cpu);
 	void processAllLines(string lines, cpu& cpu);
 
-
-
-	/* Megkeresi a kapott sorban, hogy vannak-e benne aritmetikai utasitasok,
-	ha igen akkor meghivja az adott aritmetikai utasitast, pl add, sub stb.
-	* 
-	* Tarolt parancosk:
-	* 
-	processSingleLine hivja, hogy el legyenek kulonitve szepen a parancsok keresese
-	*/
 	bool callArithmeticCommands(vector<string> command, cpu& cpu);
 
-	/* Megkeresi a kapott sorban, hogy vannak-e benne programvezerlesi utasitasok,
-	ha igen akkor meghivja az adott programvezerlesi utasitast, pl jmp, call stb.
-	* 
-	* Tarolt parancosk:
-	* 
-	processSingleLine hivja, hogy el legyenek kulonitve szepen a parancsok keresese
-	*/
 	bool callProgramCommands(vector<string> command, cpu& cpu);
 
-	/* Megkeresi a kapott sorban, hogy vannak-e benne seged utasitasok
-	* 
-	* Tarolt parancosk:
-	* 
-	processSingleLine hivja, hogy el legyenek kulonitve szepen a parancsok keresese
-	*/
 	bool callUtilCommands(vector<string> command, cpu& cpu);
 
 	vector<string> getLogs();
@@ -77,18 +55,7 @@ public:
 	int getMainSegmentLine();
 	string nextSegment(string name);
 
-
-	/*Feldolgozza a kapott sort, visszaadja string vektorban az elemeit
-	Index elemei:
-	*/
 	vector<string> lineToCommand(string line);
-	
-	
-
-
-	
-
-	
 
 	pair<int, string> ItoBinary(int num);
 	int BinaryToI(string binary);
@@ -99,8 +66,6 @@ public:
 
 	void declareData(vector<string> lines, cpu sys);
 
-	
-	
 };
 
 

@@ -17,7 +17,11 @@
 //#include "windows.h"
 //#include "commdlg.h"
 
-
+//TODO
+		// a windows-native filemuveletek nem mukodnek/conflictokat okoznak
+		//at kell terni az ImGuiDialog-ra kesobbi buildeken,
+		// amitol platformfuggetlen is lesz a szoftver.
+		// https://github.com/aiekick/ImGuiFileDialog
 
 //imgui extensions
 #include<imgui.h>
@@ -37,7 +41,7 @@ using namespace std;
 LineProcessor lineProcessor = LineProcessor();
 
 cpu sys = cpu();
-//Compiler compiler = Compiler();
+
 string kod = "";
 bool processing = false;
 vector<string>lines = vector<string>();
@@ -65,7 +69,7 @@ int main() {
 	IMGUI_CHECKVERSION();
 	CreateContext();
 	ImGuiIO& io = GetIO();
-	//(void)io;
+
 	StyleColorsDark();
 	ImGui_ImplGlfw_InitForOpenGL(window, true);
 	ImGui_ImplOpenGL3_Init("#version 330");
@@ -106,11 +110,7 @@ int main() {
 		SetNextWindowSize(ImVec2(600, -1));
 		SetNextWindowPos(ImVec2(GetIO().DisplaySize.x - 200, 0));
 
-		//TODO
-		// a windows-native filemuveletek nem mukodnek/conflictokat okoznak
-		//at kell terni az ImGuiDialog-ra kesobbi buildeken,
-		// amitol platformfuggetlen is lesz a szoftver.
-		// https://github.com/aiekick/ImGuiFileDialog
+		
 
 
 
@@ -135,7 +135,7 @@ int main() {
 					name.c_str(),
 					ImVec2(150, 100),
 					true
-					//,ImGuiWindowFlags_NoScrollbar
+
 				);
 
 				Text(name.c_str());
@@ -163,7 +163,7 @@ int main() {
 				"verem_teteje",
 				ImVec2(145, 90),
 				true
-				//ImGuiWindowFlags_NoScrollbar
+
 			);
 			Text("Verem Teteje");
 			EndChild();
@@ -176,7 +176,7 @@ int main() {
 					name.c_str(),
 					ImVec2(140, 95),
 					true
-					//ImGuiWindowFlags_NoScrollbar
+
 				);
 				ImGui::SameLine();
 
@@ -192,7 +192,7 @@ int main() {
 				"verem_alja",
 				ImVec2(145, 90),
 				true
-				//ImGuiWindowFlags_NoScrollbar
+
 			);
 			Text("Verem Alja");
 			EndChild();
@@ -217,7 +217,7 @@ int main() {
 					name.c_str(),
 					ImVec2(145, 90),
 					true
-					//,ImGuiWindowFlags_NoScrollbar
+
 				);
 
 				Text(name.c_str());
@@ -248,7 +248,6 @@ int main() {
 					name.c_str(),
 					ImVec2(145, 90),
 					true
-					//,ImGuiWindowFlags_NoScrollbar
 				);
 
 				Text(name.c_str());
@@ -284,7 +283,6 @@ int main() {
 		if (Button("Kod forditas"))
 		{
 			lineProcessor.processAllLines(kod, sys);
-			//compiler.compile(kod, sys);
 		}
 		Spacing();
 		Text("A program soronkenti forditasa a 'Main'-tol:");

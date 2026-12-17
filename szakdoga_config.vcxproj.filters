@@ -63,7 +63,7 @@
     <ClCompile Include="$(ProjectDir)\main.cpp">
       <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
-    <ClCompile Include="$(ProjectDir)\assemblysimulator\memory.cpp">
+    <ClCompile Include="$(ProjectDir)\assemblysimulator\Register.cpp">
       <Filter>Source Files\assemblysimulator</Filter>
     </ClCompile>
     <ClCompile Include="$(ProjectDir)\assemblysimulator\stack.cpp">
